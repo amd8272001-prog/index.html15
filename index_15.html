@@ -1,0 +1,3613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEYRA — Elevated Essentials | Official Online Store</title>
+
+  <!-- Brand Favicon (Embedded Vector Mark) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M18 18L32 48L46 18H38.5L32 33L25.5 18H18Z' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='15' r='4' fill='%232563EB'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Manrope (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. BRAND DESIGN TOKENS (STRICT COLOUR & TYPOGRAPHY SYSTEM)
+       ===================================================================== */
+    :root {
+      --bg-main: #FFFFFF;
+      --bg-secondary: #F5F6F8;
+      --primary: #111827;
+      --primary-soft: #1F2937;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-tint: #EFF6FF;
+      --text-body: #374151;
+      --text-muted: #6B7280;
+      --card-bg: #FFFFFF;
+      --border: #E5E7EB;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.06);
+      --shadow-lg: 0 14px 32px rgba(17, 24, 39, 0.09);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-head: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 74px;
+    }
+
+    h1, h2, h3, h4, .font-head {
+      font-family: var(--font-head);
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-body);
+    }
+
+    /* =====================================================================
+       2. LIGHTWEIGHT PROFESSIONAL ANIMATIONS
+       ===================================================================== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+
+    @keyframes topProgress {
+      0% { width: 0%; opacity: 1; }
+      75% { width: 85%; opacity: 1; }
+      100% { width: 100%; opacity: 0; }
+    }
+
+    .top-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent);
+      z-index: 999;
+      pointer-events: none;
+      animation: topProgress 0.7s ease-out forwards;
+    }
+
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pop-anim {
+      animation: cartPop 0.35s ease;
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, #F5F6F8 25%, #E5E7EB 50%, #F5F6F8 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.2s infinite linear;
+      border-radius: var(--radius-md);
+    }
+
+    /* =====================================================================
+       3. TOP PROMO STRIP & PREMIUM NAVIGATION BAR
+       ===================================================================== */
+    .promo-strip {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      padding: 8px 16px;
+    }
+    .promo-strip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .promo-code-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .promo-strip-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .promo-strip-links button {
+      background: none;
+      border: none;
+      color: #D1D5DB;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .promo-strip-links button:hover {
+      color: #FFFFFF;
+    }
+
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 460px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--primary);
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-box input:focus {
+      background: var(--bg-main);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .nav-pill:hover {
+      background: var(--bg-secondary);
+      border-color: #D1D5DB;
+    }
+    .nav-pill.cart-pill {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .nav-pill.cart-pill:hover {
+      background: var(--primary-soft);
+    }
+    .count-dot {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .menu-bar {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .menu-bar::-webkit-scrollbar { display: none; }
+    .menu-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      white-space: nowrap;
+    }
+    .menu-link {
+      background: none;
+      border: none;
+      color: var(--text-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .menu-link:hover, .menu-link.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* =====================================================================
+       4. LAYOUT CONTAINERS, BUTTONS & CARDS
+       ===================================================================== */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+
+    .sec-band {
+      background: var(--bg-secondary);
+      padding: 36px 16px;
+      margin: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .card-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .sec-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .sec-header p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--primary-soft);
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+    .btn-outline {
+      background: var(--bg-main);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--bg-secondary);
+      border-color: #CBD5E1;
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    /* =====================================================================
+       5. HERO SECTION & PROMOTIONAL BANNER
+       ===================================================================== */
+    .hero-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 820px) {
+      .hero-section { grid-template-columns: 1fr; padding: 24px 18px; }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-section h1 {
+      font-size: clamp(26px, 4.2vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-section p {
+      font-size: 15px;
+      color: var(--text-body);
+      max-width: 500px;
+      margin-bottom: 20px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-metrics div strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 17px;
+      color: var(--primary);
+    }
+    .hero-metrics div span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-visual-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .flash-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .flash-timer-pill span {
+      color: #93C5FD;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Promotional Banner */
+    .promo-banner {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 28px 0;
+    }
+    .promo-banner h3 {
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .promo-banner p {
+      color: #D1D5DB;
+      font-size: 13.5px;
+    }
+
+    /* =====================================================================
+       6. CATEGORIES & PRODUCT CARDS (WHITE STUDIO BACKGROUND + HOVER EFFECTS)
+       ===================================================================== */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .cat-tile {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cat-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .cat-tile-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .cat-tile h4 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .cat-tile span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: #D1D5DB;
+    }
+
+    /* Pure White Studio Image Container */
+    .product-stage {
+      height: 205px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--bg-secondary);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .product-stage img, .product-stage svg.studio-art {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .product-stage img,
+    .product-card:hover .product-stage svg.studio-art {
+      transform: scale(1.06);
+    }
+
+    .badge-discount {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-collection {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .btn-wish-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .btn-wish-icon:hover {
+      transform: scale(1.08);
+      border-color: var(--accent);
+    }
+
+    .product-info {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .product-title {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.35;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .product-title:hover {
+      color: var(--accent);
+    }
+    .product-rating {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .product-rating strong {
+      color: var(--primary);
+    }
+    .product-price-bar {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: auto;
+      margin-bottom: 12px;
+    }
+    .price-now {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .price-old {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .product-cta-group {
+      display: flex;
+      gap: 8px;
+    }
+    .product-cta-group .btn {
+      flex: 1;
+      padding: 9px 8px;
+      font-size: 12.5px;
+    }
+
+    /* =====================================================================
+       7. PRODUCT GALLERY & INTERACTIVE IMAGE ZOOM
+       ===================================================================== */
+    .pd-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .pd-layout { grid-template-columns: 1fr; }
+    }
+
+    .gallery-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .zoom-stage {
+      height: 360px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-in;
+    }
+    .zoom-stage.zoomed {
+      cursor: zoom-out;
+    }
+    .zoom-target {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease-out;
+      transform-origin: center center;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-body);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+    }
+    .thumb-btn {
+      flex: 1;
+      height: 76px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: border-color 0.18s;
+    }
+    .thumb-btn.active, .thumb-btn:hover {
+      border-color: var(--accent);
+    }
+    .thumb-btn span {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       8. CUSTOMER REVIEWS & NEWSLETTER SECTION
+       ===================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .newsletter-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      margin: 28px 0;
+    }
+    .newsletter-form {
+      max-width: 460px;
+      margin: 16px auto 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--primary);
+      outline: none;
+    }
+    .newsletter-form input:focus {
+      border-color: var(--accent);
+    }
+
+    /* =====================================================================
+       9. FORMS, FILTERS, CART, CHECKOUT & TABLES
+       ===================================================================== */
+    .filter-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-toolbar select {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 840px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--primary);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-secondary);
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-stepper span {
+      padding: 0 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 13.5px;
+    }
+    .bill-grand {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .pay-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .pay-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+    }
+    .pay-card-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #CBD5E1;
+    }
+    .pay-card.selected .pay-card-body {
+      display: block;
+    }
+
+    .track-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .track-node {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .track-node.done {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Admin & Tabs */
+    .tab-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 18px;
+      padding-bottom: 4px;
+    }
+    .tab-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .kpi-box span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-box h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Brand Kit Showcase Grid */
+    .logo-kit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .logo-sample-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      background: var(--bg-main);
+    }
+    .checker-bg {
+      background-image: linear-gradient(45deg, #F5F6F8 25%, transparent 25%),
+        linear-gradient(-45deg, #F5F6F8 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #F5F6F8 75%),
+        linear-gradient(-45deg, transparent 75%, #F5F6F8 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 500;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 40px 16px 28px;
+      margin-top: 36px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 820px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .footer-col button, .footer-col a {
+      display: block;
+      background: none;
+      border: none;
+      color: var(--text-body);
+      font-size: 13px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+    }
+    .footer-col button:hover, .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .social-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: none;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 150;
+    }
+    .mobile-dock button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .mobile-dock button.active {
+      color: var(--accent);
+    }
+    @media (max-width: 680px) {
+      .mobile-dock { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-loader" id="topLoader"></div>
+
+  <!-- 1. TOP PROMO & UTILITY STRIP -->
+  <div class="promo-strip">
+    <div class="promo-strip-inner">
+      <div>
+        Free Express Delivery above ₹499 &bull; Extra 10% OFF with code
+        <button class="promo-code-chip" onclick="copyCoupon('VEYRA10')">VEYRA10</button>
+      </div>
+      <div class="promo-strip-links">
+        <button onclick="switchView('brandkit')">🎨 Brand &amp; 4 Logos</button>
+        <button onclick="switchView('track')">Track Order</button>
+        <button onclick="openInfoTab('support')">Help &amp; Returns</button>
+        <button onclick="switchView('admin')" style="color:#93C5FD;font-weight:700;">Admin Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PREMIUM NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Horizontal Brand Logo -->
+      <button class="brand-logo-btn" onclick="switchView('home')" aria-label="VEYRA Home">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#111827"/>
+          <path d="M18 19L32 48L46 19H38.5L32 33.5L25.5 19H18Z" fill="#FFFFFF"/>
+          <circle cx="32" cy="15" r="4" fill="#2563EB"/>
+        </svg>
+        <div>
+          <div class="font-head" style="font-size:20px;font-weight:800;line-height:1;letter-spacing:0.04em;">VEYRA</div>
+          <div style="font-size:10.5px;color:var(--text-muted);font-weight:600;letter-spacing:0.03em;">ELEVATED ESSENTIALS</div>
+        </div>
+      </button>
+
+      <!-- Live Search Bar -->
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="text" id="globalSearch" placeholder="Search audio, watches, sneakers, apparel..." oninput="handleSearch()" />
+      </div>
+
+      <!-- User & Cart Controls -->
+      <div class="nav-actions">
+        <button class="nav-pill" onclick="switchView('wishlist')" title="Wishlist">
+          ♡ <span class="count-dot" id="wishBadge">0</span>
+        </button>
+        <button class="nav-pill cart-pill" id="headerCartBtn" onclick="switchView('cart')">
+          🛒 Cart <span class="count-dot" id="cartBadge">0</span>
+        </button>
+        <button class="nav-pill" id="accountBtn" onclick="handleAccountNav()">Login</button>
+      </div>
+    </div>
+
+    <nav class="menu-bar">
+      <div class="menu-bar-inner">
+        <button class="menu-link active" id="mLink-home" onclick="switchView('home')">Home</button>
+        <button class="menu-link" id="mLink-shop" onclick="openShop('All')">Shop All</button>
+        <button class="menu-link" onclick="openShop('Electronics')">Electronics</button>
+        <button class="menu-link" onclick="openShop('Fashion')">Fashion</button>
+        <button class="menu-link" onclick="openShop('Shoes')">Shoes</button>
+        <button class="menu-link" onclick="openShop('Accessories')">Accessories</button>
+        <button class="menu-link" onclick="openShop('Digital')">Digital Studio</button>
+        <button class="menu-link" id="mLink-track" onclick="switchView('track')">Track Order</button>
+        <button class="menu-link" id="mLink-brandkit" onclick="switchView('brandkit')">Brand Kit &amp; Logos</button>
+        <button class="menu-link" id="mLink-admin" onclick="switchView('admin')" style="color:var(--accent);">Owner Admin</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: HOME PAGE (ALL 11 SECTIONS)
+       ===================================================================== -->
+  <main id="view-home" class="view active">
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div>
+          <div class="hero-eyebrow">● NEW SEASON COLLECTION 2026</div>
+          <h1>Curated Tech, Footwear &amp; Minimal Streetwear.</h1>
+          <p>Engineered for everyday performance. Studio-tested products with transparent GST billing, instant UPI / Card / COD checkout, and 7-day hassle-free returns.</p>
+          <div class="hero-cta-row">
+            <button class="btn btn-accent" onclick="openShop('All')">Explore Collection →</button>
+            <button class="btn btn-outline" onclick="openShopTag('Special Offer')">View Special Offers</button>
+          </div>
+          <div class="hero-metrics">
+            <div><strong>4.8 / 5</strong><span>Verified Customer Rating</span></div>
+            <div><strong>24–48 Hr</strong><span>Express Dispatch</span></div>
+            <div><strong>100% Safe</strong><span>UPI, Cards &amp; COD</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <div class="flash-timer-pill">⚡ Flash Drop Ends In <span id="flashClock">04:59:42</span></div>
+          <div style="height:210px;background:#FFFFFF;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:12px;cursor:pointer;" onclick="openProduct(101)">
+            <div id="heroProductArt" style="width:100%;height:100%;"></div>
+          </div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;text-align:left;">
+            <div>
+              <div style="font-size:11px;color:var(--accent);font-weight:700;">FEATURED DROP</div>
+              <strong style="font-family:var(--font-head);font-size:15px;color:var(--primary);">Veyra Pulse ANC Studio Pods</strong>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openProduct(101)">₹1,299 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop by Categories -->
+      <section>
+        <div class="sec-header">
+          <div>
+            <h2>Shop by Categories</h2>
+            <p>Explore curated collections across five core departments</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openShop('All')">All Categories</button>
+        </div>
+        <div class="cat-grid">
+          <div class="cat-tile" onclick="openShop('Electronics')"><div class="cat-tile-icon">🎧</div><h4>Electronics</h4><span>Audio &amp; Power</span></div>
+          <div class="cat-tile" onclick="openShop('Fashion')"><div class="cat-tile-icon">🧥</div><h4>Fashion</h4><span>Heavyweight Apparel</span></div>
+          <div class="cat-tile" onclick="openShop('Shoes')"><div class="cat-tile-icon">👟</div><h4>Shoes</h4><span>Runners &amp; Sneakers</span></div>
+          <div class="cat-tile" onclick="openShop('Accessories')"><div class="cat-tile-icon">⌚</div><h4>Accessories</h4><span>Smartwatches &amp; Bags</span></div>
+          <div class="cat-tile" onclick="openShop('Digital')"><div class="cat-tile-icon">🎬</div><h4>Digital</h4><span>Creator LUTs &amp; Packs</span></div>
+        </div>
+      </section>
+
+      <!-- Trending Products -->
+      <section style="margin-bottom:32px;">
+        <div class="sec-header">
+          <div>
+            <h2>Trending Products</h2>
+            <p>Most viewed and ordered items across India this week</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openShopTag('Trending')">View All</button>
+        </div>
+        <div class="product-grid" id="homeTrendingGrid"></div>
+      </section>
+    </div>
+
+    <!-- Secondary Background Band: Best Sellers & Special Offers -->
+    <div class="sec-band">
+      <div class="sec-band-inner">
+        <div class="sec-header">
+          <div>
+            <h2>Best Sellers</h2>
+            <p>Top-rated customer favourites with repeat orders</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openShopTag('Best Seller')">View All</button>
+        </div>
+        <div class="product-grid" id="homeBestGrid" style="margin-bottom:32px;"></div>
+
+        <!-- Professional Promotional Banner -->
+        <div class="promo-banner">
+          <div>
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#93C5FD;text-transform:uppercase;">LIMITED PERIOD STORE OFFER</span>
+            <h3>Flat ₹200 OFF on Orders Above ₹999</h3>
+            <p>Apply coupon code <strong>FLAT200</strong> at checkout &bull; Valid on Prepaid UPI, Cards &amp; COD.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="copyCoupon('FLAT200')">Copy Code: FLAT200</button>
+            <button class="btn" style="background:#FFFFFF;color:var(--primary);" onclick="openShop('All')">Shop Now</button>
+          </div>
+        </div>
+
+        <!-- Special Offers -->
+        <div class="sec-header">
+          <div>
+            <h2>Special Offers &amp; Value Drops</h2>
+            <p>Up to 60% OFF on selected studio gadgets and bundles</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openShopTag('Special Offer')">See All Offers</button>
+        </div>
+        <div class="product-grid" id="homeOffersGrid"></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- New Arrivals -->
+      <section style="margin-bottom:32px;">
+        <div class="sec-header">
+          <div>
+            <h2>New Arrivals</h2>
+            <p>Freshly added designs &amp; next-gen hardware</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openShopTag('New Arrival')">Explore New</button>
+        </div>
+        <div class="product-grid" id="homeNewGrid"></div>
+      </section>
+
+      <!-- Recently Viewed -->
+      <section id="recentBlock" style="display:none;margin-bottom:32px;">
+        <div class="sec-header">
+          <div>
+            <h2>Recently Viewed</h2>
+            <p>Pick up right where you left off</p>
+          </div>
+        </div>
+        <div class="product-grid" id="homeRecentGrid"></div>
+      </section>
+
+      <!-- Customer Reviews Section -->
+      <section style="margin-bottom:28px;">
+        <div class="sec-header">
+          <div>
+            <h2>Customer Reviews</h2>
+            <p>What verified buyers say about Veyra quality &amp; delivery</p>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div style="color:var(--accent);font-weight:700;margin-bottom:6px;">★★★★★ &nbsp;<span style="color:var(--primary);">Verified Purchase</span></div>
+            <p style="margin-bottom:10px;">"Veyra Pulse ANC earbuds ka build aur sound clarity bilkul flagship level ka hai. Delivery 2 din mein ho gayi."</p>
+            <strong style="font-size:12.5px;color:var(--primary);">Rohan Verma</strong> &bull; <span style="font-size:12px;color:var(--text-muted);">Lucknow</span>
+          </div>
+          <div class="review-card">
+            <div style="color:var(--accent);font-weight:700;margin-bottom:6px;">★★★★★ &nbsp;<span style="color:var(--primary);">Verified Purchase</span></div>
+            <p style="margin-bottom:10px;">"Minimal design, pure white studio photos dekh kar exact wahi product mila jo screen par dikha tha."</p>
+            <strong style="font-size:12.5px;color:var(--primary);">Ananya Sharma</strong> &bull; <span style="font-size:12px;color:var(--text-muted);">New Delhi</span>
+          </div>
+          <div class="review-card">
+            <div style="color:var(--accent);font-weight:700;margin-bottom:6px;">★★★★★ &nbsp;<span style="color:var(--primary);">Verified Purchase</span></div>
+            <p style="margin-bottom:10px;">"Checkout mein UPI aur GST invoice dono crystal clear hain. Hoodie ka 340 GSM fabric bahut premium hai."</p>
+            <strong style="font-size:12.5px;color:var(--primary);">Kabir Khan</strong> &bull; <span style="font-size:12px;color:var(--text-muted);">Mumbai</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Section -->
+      <section class="newsletter-card">
+        <span style="font-size:11.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">INSIDER CLUB</span>
+        <h2 style="font-size:24px;margin:6px 0;">Get Early Access to Drops &amp; Exclusive Coupons</h2>
+        <p style="color:var(--text-muted);max-width:480px;margin:0 auto;">Subscribe to the Veyra newsletter and receive an instant welcome coupon code in your inbox.</p>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+          <input type="email" id="newsEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: SHOP / PRODUCT LISTING WITH FILTERS & SORTING
+       ===================================================================== -->
+  <section id="view-shop" class="view">
+    <div class="container">
+      <div class="card-box">
+        <div class="sec-header">
+          <div>
+            <h2 id="shopHeading">All Products</h2>
+            <p id="shopCountLabel">Showing all curated items</p>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <select id="fCategory" onchange="renderShopWithSkeleton()">
+            <option value="All">Category: All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Digital">Digital</option>
+          </select>
+
+          <select id="fPrice" onchange="renderShopWithSkeleton()">
+            <option value="all">Price: All</option>
+            <option value="under500">Under ₹500</option>
+            <option value="500to1500">₹500 – ₹1,500</option>
+            <option value="above1500">Above ₹1,500</option>
+          </select>
+
+          <select id="fTag" onchange="renderShopWithSkeleton()">
+            <option value="All">Collection: All</option>
+            <option value="Trending">Trending</option>
+            <option value="Best Seller">Best Seller</option>
+            <option value="New Arrival">New Arrival</option>
+            <option value="Special Offer">Special Offer</option>
+          </select>
+
+          <select id="fSort" onchange="renderShopWithSkeleton()">
+            <option value="featured">Sort: Featured</option>
+            <option value="lowHigh">Price: Low to High</option>
+            <option value="highLow">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="fInStock" onchange="renderShopWithSkeleton()" /> In Stock Only
+          </label>
+        </div>
+
+        <div class="product-grid" id="shopGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: PRODUCT DETAILS (MULTI-ANGLE GALLERY + ZOOM + REVIEWS)
+       ===================================================================== -->
+  <section id="view-product" class="view">
+    <div class="container">
+      <button class="btn btn-outline btn-sm" onclick="switchView('shop')" style="margin-bottom:14px;">← Back to Shop</button>
+      <div class="card-box" id="pdMainCard"></div>
+
+      <!-- Product Reviews & Submission -->
+      <div class="card-box">
+        <div class="sec-header">
+          <div>
+            <h2>Ratings &amp; Customer Reviews</h2>
+            <p>Verified buyer feedback for this product</p>
+          </div>
+        </div>
+        <div id="pdReviewsList" style="margin-bottom:18px;"></div>
+
+        <div style="border-top:1px solid var(--border);padding-top:16px;">
+          <h4 style="margin-bottom:10px;">Write a Product Review</h4>
+          <div class="form-grid">
+            <div class="field"><label>Your Name</label><input type="text" id="rUser" placeholder="Full Name" /></div>
+            <div class="field"><label>Rating</label>
+              <select id="rStars">
+                <option value="5">5 ★ — Outstanding</option>
+                <option value="4">4 ★ — Great Quality</option>
+                <option value="3">3 ★ — Good</option>
+                <option value="2">2 ★ — Fair</option>
+                <option value="1">1 ★ — Poor</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Your Review</label><textarea id="rText" rows="2" placeholder="Share your experience with build quality, fit, or delivery..."></textarea></div>
+          <button class="btn btn-primary" onclick="postProductReview()">Submit Review</button>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div class="sec-header">
+        <div>
+          <h2>Related Products</h2>
+          <p>More items from the same collection</p>
+        </div>
+      </div>
+      <div class="product-grid" id="pdRelatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 4: WISHLIST
+       ===================================================================== -->
+  <section id="view-wishlist" class="view">
+    <div class="container">
+      <div class="card-box">
+        <div class="sec-header">
+          <div>
+            <h2>Saved Wishlist</h2>
+            <p>Your favourite items saved for later</p>
+          </div>
+        </div>
+        <div class="product-grid" id="wishlistGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 5: SHOPPING CART
+       ===================================================================== -->
+  <section id="view-cart" class="view">
+    <div class="container">
+      <div class="two-col">
+        <div class="card-box">
+          <div class="sec-header">
+            <div>
+              <h2>Shopping Cart</h2>
+              <p>Review quantities before proceeding to checkout</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="switchView('shop')">+ Continue Shopping</button>
+          </div>
+          <div id="cartListContainer"></div>
+        </div>
+
+        <div class="card-box" style="height:fit-content;">
+          <h3 style="margin-bottom:14px;">Order Summary &amp; GST</h3>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <input type="text" id="couponField" placeholder="Coupon (VEYRA10)" style="flex:1;padding:9px 12px;border-radius:8px;border:1px solid var(--border);text-transform:uppercase;" />
+            <button class="btn btn-primary" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div id="couponHintText" style="font-size:12px;color:var(--text-muted);margin-bottom:14px;"></div>
+
+          <div class="bill-line"><span>Items Subtotal</span><span id="bSub">₹0</span></div>
+          <div class="bill-line"><span>Coupon Discount</span><span id="bDisc" style="color:var(--success);font-weight:600;">-₹0</span></div>
+          <div class="bill-line"><span>Delivery Charges</span><span id="bDel">₹0</span></div>
+          <div class="bill-line"><span>GST (<span id="bGstPct">18</span>%)</span><span id="bGst">₹0</span></div>
+          <div class="bill-grand"><span>Final Bill</span><span id="bTotal">₹0</span></div>
+
+          <button class="btn btn-accent" style="width:100%;margin-top:16px;padding:12px;" onclick="goToCheckout()">Proceed to Checkout →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 6: CHECKOUT & MULTI-PAYMENT GATEWAY
+       ===================================================================== -->
+  <section id="view-checkout" class="view">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="card-box">
+            <h3 style="margin-bottom:12px;">1. Shipping Address</h3>
+            <div id="savedAddrChips" style="margin-bottom:12px;"></div>
+            <div class="form-grid">
+              <div class="field"><label>Full Name *</label><input type="text" id="oName" placeholder="Recipient Name" /></div>
+              <div class="field"><label>Mobile Number *</label><input type="tel" id="oPhone" placeholder="10-digit mobile" /></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>City *</label><input type="text" id="oCity" placeholder="City / District" /></div>
+              <div class="field"><label>Pincode *</label><input type="text" id="oPin" placeholder="6-digit Pincode" /></div>
+            </div>
+            <div class="field"><label>Complete Address *</label><textarea id="oAddr" rows="2" placeholder="House/Flat No, Street, Landmark"></textarea></div>
+          </div>
+
+          <div class="card-box">
+            <h3 style="margin-bottom:12px;">2. Payment Method</h3>
+
+            <div class="pay-card selected" id="pCard-UPI" onclick="choosePayment('UPI')">
+              <strong>📱 UPI (Google Pay / PhonePe / Paytm / BHIM)</strong>
+              <p style="font-size:12px;color:var(--text-muted);">Zero-fee instant UPI transfer</p>
+              <div class="pay-card-body">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="launchUpi('Google Pay')">Google Pay</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="launchUpi('PhonePe')">PhonePe</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="launchUpi('Paytm')">Paytm</button>
+                  <button type="button" class="btn btn-accent btn-sm" onclick="launchUpi('UPI App')">⚡ Pay via UPI App</button>
+                </div>
+                <p style="font-size:12px;margin-bottom:6px;">Merchant UPI ID: <strong id="merchantUpiLabel">veyra@upi</strong></p>
+                <input type="text" id="utrInput" placeholder="Enter 12-digit UPI Ref / UTR ID (Optional)" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;" />
+              </div>
+            </div>
+
+            <div class="pay-card" id="pCard-Card" onclick="choosePayment('Card')">
+              <strong>💳 Credit / Debit Card</strong>
+              <p style="font-size:12px;color:var(--text-muted);">Visa, Mastercard, RuPay</p>
+              <div class="pay-card-body">
+                <div class="field"><label>Card Number</label><input type="text" id="ccNumber" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" /></div>
+                <div class="form-grid">
+                  <div class="field"><label>Expiry (MM/YY)</label><input type="text" id="ccExp" maxlength="5" placeholder="09/29" /></div>
+                  <div class="field"><label>CVV</label><input type="password" id="ccCvv" maxlength="3" placeholder="***" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pay-card" id="pCard-NetBanking" onclick="choosePayment('NetBanking')">
+              <strong>🏦 Net Banking</strong>
+              <p style="font-size:12px;color:var(--text-muted);">All major Indian retail banks</p>
+              <div class="pay-card-body">
+                <select id="nbBank" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;">
+                  <option>State Bank of India (SBI)</option>
+                  <option>HDFC Bank</option>
+                  <option>ICICI Bank</option>
+                  <option>Axis Bank</option>
+                  <option>Punjab National Bank</option>
+                  <option>India Post Payments Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pay-card" id="pCard-COD" onclick="choosePayment('COD')">
+              <strong>💵 Cash on Delivery (COD)</strong>
+              <p style="font-size:12px;color:var(--text-muted);">Pay in cash or UPI upon doorstep delivery</p>
+              <div class="pay-card-body">
+                <p style="font-size:12.5px;color:var(--success);font-weight:600;">✓ Cash on Delivery is available for your address.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box" style="height:fit-content;">
+          <h3 style="margin-bottom:12px;">Final Bill Summary</h3>
+          <div id="chkSummaryItems" style="font-size:13px;margin-bottom:12px;"></div>
+          <div class="bill-line"><span>Subtotal</span><span id="sSub">₹0</span></div>
+          <div class="bill-line"><span>Discount</span><span id="sDisc" style="color:var(--success);">-₹0</span></div>
+          <div class="bill-line"><span>Delivery</span><span id="sDel">₹0</span></div>
+          <div class="bill-line"><span>GST</span><span id="sGst">₹0</span></div>
+          <div class="bill-grand"><span>Total Payable</span><span id="sTotal">₹0</span></div>
+
+          <button class="btn btn-primary" style="width:100%;margin-top:16px;padding:12px;font-size:14px;" onclick="confirmOrder()">Confirm &amp; Place Order</button>
+          <button class="btn btn-outline" style="width:100%;margin-top:8px;" onclick="sendWhatsAppOrder()">💬 Send Order on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 7: LOGIN / SIGNUP & MY ACCOUNT
+       ===================================================================== -->
+  <section id="view-auth" class="view">
+    <div class="container">
+      <div class="card-box" style="max-width:440px;margin:10px auto;">
+        <div class="tab-strip">
+          <button class="tab-pill active" id="authTabLogin" onclick="toggleAuthMode('login')">Login</button>
+          <button class="tab-pill" id="authTabSignup" onclick="toggleAuthMode('signup')">Create Account</button>
+        </div>
+
+        <div id="boxLogin">
+          <h3 style="margin-bottom:12px;">Sign in to Veyra</h3>
+          <div class="field"><label>Email or Mobile</label><input type="text" id="inLoginId" value="demo@veyra.in" /></div>
+          <div class="field"><label>Password</label><input type="password" id="inLoginPass" value="123456" /></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="doLogin()">Login</button>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">Demo Login: <strong>demo@veyra.in</strong> / <strong>123456</strong></p>
+        </div>
+
+        <div id="boxSignup" style="display:none;">
+          <h3 style="margin-bottom:12px;">Create Customer Account</h3>
+          <div class="field"><label>Full Name *</label><input type="text" id="upName" placeholder="Your full name" /></div>
+          <div class="field"><label>Email *</label><input type="email" id="upEmail" placeholder="name@example.com" /></div>
+          <div class="field"><label>Mobile *</label><input type="tel" id="upPhone" placeholder="10-digit mobile" /></div>
+          <div class="field"><label>Password *</label><input type="password" id="upPass" placeholder="Min 6 characters" /></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="doSignup()">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-account" class="view">
+    <div class="container">
+      <div class="card-box">
+        <div class="sec-header">
+          <div>
+            <h2 id="userGreeting">My Account</h2>
+            <p>Manage orders, saved delivery addresses &amp; profile details</p>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="doLogout()">Logout</button>
+        </div>
+
+        <div class="tab-strip">
+          <button class="tab-pill active" onclick="switchAccTab('orders', this)">My Orders</button>
+          <button class="tab-pill" onclick="switchAccTab('addresses', this)">Saved Addresses</button>
+          <button class="tab-pill" onclick="switchAccTab('profile', this)">Profile Settings</button>
+        </div>
+
+        <div id="accPane-orders"></div>
+        <div id="accPane-addresses" style="display:none;"></div>
+        <div id="accPane-profile" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 8: TRACK ORDER
+       ===================================================================== -->
+  <section id="view-track" class="view">
+    <div class="container">
+      <div class="card-box" style="max-width:740px;margin:0 auto;">
+        <h2 style="margin-bottom:6px;">Track Your Shipment</h2>
+        <p style="color:var(--text-muted);margin-bottom:14px;">Enter your Veyra Order ID to check real-time dispatch status</p>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <input type="text" id="trackIdField" placeholder="e.g. VYR-2026-1001" style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--border);" />
+          <button class="btn btn-primary" onclick="renderTrackOrder()">Track Status</button>
+        </div>
+        <div id="trackOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 9: BRAND IDENTITY & 4 LOGO VERSIONS EXPORTER
+       ===================================================================== -->
+  <section id="view-brandkit" class="view">
+    <div class="container">
+      <div class="card-box">
+        <div class="sec-header">
+          <div>
+            <h2>VEYRA — Brand Identity &amp; 4 Logo Versions</h2>
+            <p>Consistent colour palette, Manrope + Inter typography, favicon &amp; downloadable transparent PNG logos</p>
+          </div>
+        </div>
+
+        <!-- Brand Guidelines Summary -->
+        <div class="form-grid" style="margin-bottom:22px;">
+          <div style="background:var(--bg-secondary);padding:14px;border-radius:12px;">
+            <span style="font-size:11px;font-weight:700;color:var(--text-muted);">BRAND NAME &amp; TAGLINE</span>
+            <h3 style="font-size:18px;margin-top:4px;">VEYRA</h3>
+            <p style="font-size:13px;">"Elevated Essentials for Modern India"</p>
+          </div>
+          <div style="background:var(--bg-secondary);padding:14px;border-radius:12px;">
+            <span style="font-size:11px;font-weight:700;color:var(--text-muted);">TYPOGRAPHY SYSTEM</span>
+            <h3 style="font-size:18px;margin-top:4px;">Manrope + Inter</h3>
+            <p style="font-size:13px;">Manrope Bold for Headings &bull; Inter for Clean UI</p>
+          </div>
+          <div style="background:var(--bg-secondary);padding:14px;border-radius:12px;">
+            <span style="font-size:11px;font-weight:700;color:var(--text-muted);">SOCIAL HANDLES</span>
+            <h3 style="font-size:18px;margin-top:4px;">@veyra.in</h3>
+            <p style="font-size:13px;">Instagram, YouTube Shorts, WhatsApp Channel</p>
+          </div>
+        </div>
+
+        <!-- Colour Palette Swatches -->
+        <h4 style="margin-bottom:10px;">Official Brand Colour System</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:24px;">
+          <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:#FFFFFF;">
+            <div style="height:36px;border-radius:6px;background:#FFFFFF;border:1px solid #E5E7EB;margin-bottom:6px;"></div>
+            <strong style="font-size:12px;">Main BG</strong><br/><span style="font-size:11px;color:var(--text-muted);">#FFFFFF</span>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:#FFFFFF;">
+            <div style="height:36px;border-radius:6px;background:#F5F6F8;margin-bottom:6px;"></div>
+            <strong style="font-size:12px;">Secondary BG</strong><br/><span style="font-size:11px;color:var(--text-muted);">#F5F6F8</span>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:#FFFFFF;">
+            <div style="height:36px;border-radius:6px;background:#111827;margin-bottom:6px;"></div>
+            <strong style="font-size:12px;">Primary</strong><br/><span style="font-size:11px;color:var(--text-muted);">#111827</span>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:#FFFFFF;">
+            <div style="height:36px;border-radius:6px;background:#2563EB;margin-bottom:6px;"></div>
+            <strong style="font-size:12px;">Accent</strong><br/><span style="font-size:11px;color:var(--text-muted);">#2563EB</span>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:#FFFFFF;">
+            <div style="height:36px;border-radius:6px;background:#374151;margin-bottom:6px;"></div>
+            <strong style="font-size:12px;">Text</strong><br/><span style="font-size:11px;color:var(--text-muted);">#374151</span>
+          </div>
+        </div>
+
+        <!-- 4 Logo Versions -->
+        <h4 style="margin-bottom:12px;">4 Official Logo Versions (One-Click Transparent PNG Download)</h4>
+        <div class="logo-kit-grid">
+          <!-- 1. Main Logo -->
+          <div class="logo-sample-card">
+            <div style="height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+              <svg width="160" height="96" viewBox="0 0 200 120" fill="none">
+                <rect x="74" y="8" width="52" height="52" rx="14" fill="#111827"/>
+                <path d="M88 22L100 47L112 22H106L100 35L94 22H88Z" fill="#FFFFFF"/>
+                <circle cx="100" cy="18" r="3.5" fill="#2563EB"/>
+                <text x="100" y="84" text-anchor="middle" fill="#111827" font-family="Manrope, sans-serif" font-weight="800" font-size="24" letter-spacing="3">VEYRA</text>
+                <text x="100" y="102" text-anchor="middle" fill="#6B7280" font-family="Inter, sans-serif" font-weight="600" font-size="9" letter-spacing="1.8">ELEVATED ESSENTIALS</text>
+              </svg>
+            </div>
+            <strong>1. Main Stacked Logo</strong>
+            <p style="font-size:12px;color:var(--text-muted);margin:4px 0 10px;">Packaging, Invoices &amp; Profile</p>
+            <button class="btn btn-outline btn-sm" onclick="downloadLogoPNG('main')">⬇ Download PNG</button>
+          </div>
+
+          <!-- 2. Icon Logo -->
+          <div class="logo-sample-card">
+            <div style="height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+              <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+                <rect width="64" height="64" rx="16" fill="#111827"/>
+                <path d="M18 19L32 48L46 19H38.5L32 33.5L25.5 19H18Z" fill="#FFFFFF"/>
+                <circle cx="32" cy="15" r="4" fill="#2563EB"/>
+              </svg>
+            </div>
+            <strong>2. Icon / App Mark &amp; Favicon</strong>
+            <p style="font-size:12px;color:var(--text-muted);margin:4px 0 10px;">Browser Tab, App Icon &amp; Social DP</p>
+            <button class="btn btn-outline btn-sm" onclick="downloadLogoPNG('icon')">⬇ Download PNG</button>
+          </div>
+
+          <!-- 3. Horizontal Logo -->
+          <div class="logo-sample-card">
+            <div style="height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+              <svg width="210" height="60" viewBox="0 0 240 64" fill="none">
+                <rect x="4" y="8" width="48" height="48" rx="12" fill="#111827"/>
+                <path d="M17 21L28 44L39 21H33.5L28 33L22.5 21H17Z" fill="#FFFFFF"/>
+                <circle cx="28" cy="18" r="3" fill="#2563EB"/>
+                <text x="64" y="36" fill="#111827" font-family="Manrope, sans-serif" font-weight="800" font-size="24" letter-spacing="2.5">VEYRA</text>
+                <text x="65" y="50" fill="#2563EB" font-family="Inter, sans-serif" font-weight="700" font-size="9" letter-spacing="1.5">OFFICIAL STORE</text>
+              </svg>
+            </div>
+            <strong>3. Horizontal Header Logo</strong>
+            <p style="font-size:12px;color:var(--text-muted);margin:4px 0 10px;">Website Navbar &amp; Email Header</p>
+            <button class="btn btn-outline btn-sm" onclick="downloadLogoPNG('horizontal')">⬇ Download PNG</button>
+          </div>
+
+          <!-- 4. Transparent Logo (PNG) -->
+          <div class="logo-sample-card">
+            <div class="checker-bg" style="height:110px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+              <svg width="200" height="60" viewBox="0 0 240 64" fill="none">
+                <path d="M16 18L30 48L44 18H37L30 33.5L23 18H16Z" fill="#111827"/>
+                <circle cx="30" cy="14" r="3.5" fill="#2563EB"/>
+                <text x="56" y="40" fill="#111827" font-family="Manrope, sans-serif" font-weight="800" font-size="26" letter-spacing="3">VEYRA</text>
+              </svg>
+            </div>
+            <strong>4. Transparent Watermark (PNG)</strong>
+            <p style="font-size:12px;color:var(--text-muted);margin:4px 0 10px;">Banners, Reels &amp; Product Watermark</p>
+            <button class="btn btn-accent btn-sm" onclick="downloadLogoPNG('transparent')">⬇ Download Transparent PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 10: INFO, SUPPORT, RETURNS & POLICIES
+       ===================================================================== -->
+  <section id="view-info" class="view">
+    <div class="container">
+      <div class="card-box">
+        <div class="tab-strip">
+          <button class="tab-pill active" id="iTab-about" onclick="openInfoTab('about')">About Us</button>
+          <button class="tab-pill" id="iTab-support" onclick="openInfoTab('support')">Help, Support &amp; Returns</button>
+          <button class="tab-pill" id="iTab-privacy" onclick="openInfoTab('privacy')">Privacy Policy</button>
+          <button class="tab-pill" id="iTab-terms" onclick="openInfoTab('terms')">Terms &amp; Conditions</button>
+        </div>
+        <div id="infoBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 11: OWNER ADMIN DASHBOARD
+       ===================================================================== -->
+  <section id="view-admin" class="view">
+    <div class="container">
+      <div id="adminGate" class="card-box" style="max-width:400px;margin:20px auto;text-align:center;">
+        <h2 style="margin-bottom:6px;">Owner Admin Access</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Enter Owner PIN to manage catalog, orders, inventory &amp; revenue. (Default PIN: <strong>1234</strong>)</p>
+        <input type="password" id="pinField" placeholder="••••" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;text-align:center;font-size:18px;margin-bottom:12px;" />
+        <button class="btn btn-primary" style="width:100%;" onclick="verifyAdminPin()">Unlock Dashboard</button>
+      </div>
+
+      <div id="adminWorkspace" style="display:none;">
+        <div class="sec-header">
+          <div>
+            <h2>Veyra Admin Dashboard</h2>
+            <p>Real-time store analytics, inventory &amp; order fulfillment</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="downloadSalesCSV()">⬇ Export CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="lockAdminPanel()">Lock</button>
+          </div>
+        </div>
+
+        <div class="kpi-row" id="adminKpiRow"></div>
+
+        <div class="tab-strip">
+          <button class="tab-pill active" onclick="switchAdmTab('catalog', this)">Products &amp; Inventory</button>
+          <button class="tab-pill" onclick="switchAdmTab('orders', this)">Orders &amp; Payments</button>
+          <button class="tab-pill" onclick="switchAdmTab('customers', this)">Customers</button>
+          <button class="tab-pill" onclick="switchAdmTab('coupons', this)">Discount Coupons</button>
+          <button class="tab-pill" onclick="switchAdmTab('reports', this)">Sales Reports</button>
+          <button class="tab-pill" onclick="switchAdmTab('settings', this)">Gateway &amp; Tax Settings</button>
+        </div>
+
+        <div id="admPane-catalog"></div>
+        <div id="admPane-orders" style="display:none;"></div>
+        <div id="admPane-customers" style="display:none;"></div>
+        <div id="admPane-coupons" style="display:none;"></div>
+        <div id="admPane-reports" style="display:none;"></div>
+        <div id="admPane-settings" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PROFESSIONAL FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="14" fill="#111827"/>
+            <path d="M18 19L32 48L46 19H38.5L32 33.5L25.5 19H18Z" fill="#FFFFFF"/>
+            <circle cx="32" cy="15" r="4" fill="#2563EB"/>
+          </svg>
+          <strong class="font-head" style="font-size:18px;color:var(--primary);">VEYRA</strong>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);">Elevated Essentials for Modern India. Minimal design, studio-tested products, and fast doorstep delivery.</p>
+        <div class="social-row">
+          <span class="social-chip">IG @veyra.in</span>
+          <span class="social-chip">YT @veyra</span>
+          <span class="social-chip">X @veyra_in</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <button onclick="switchView('home')">Home</button>
+        <button onclick="openShop('All')">All Products</button>
+        <button onclick="openShop('Electronics')">Electronics</button>
+        <button onclick="openShop('Fashion')">Fashion &amp; Shoes</button>
+        <button onclick="switchView('brandkit')">Brand Kit &amp; 4 Logos</button>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Account</h4>
+        <button onclick="handleAccountNav()">My Account</button>
+        <button onclick="switchView('wishlist')">Wishlist</button>
+        <button onclick="switchView('cart')">Cart &amp; Checkout</button>
+        <button onclick="switchView('track')">Track Order</button>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support &amp; Legal</h4>
+        <button onclick="openInfoTab('about')">About Us</button>
+        <button onclick="openInfoTab('support')">Contact &amp; Support</button>
+        <button onclick="openInfoTab('support')">Return &amp; Refund Policy</button>
+        <button onclick="openInfoTab('privacy')">Privacy Policy</button>
+        <button onclick="openInfoTab('terms')">Terms &amp; Conditions</button>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-muted);">
+      <span>&copy; 2026 VEYRA Commerce India. All rights reserved.</span>
+      <span>Payments: UPI &bull; Visa &bull; Mastercard &bull; RuPay &bull; Net Banking &bull; COD</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-dock">
+    <button id="mb-home" class="active" onclick="switchView('home')"><span>🏠</span>Home</button>
+    <button id="mb-shop" onclick="openShop('All')"><span>🛍️</span>Shop</button>
+    <button id="mb-cart" onclick="switchView('cart')"><span>🛒</span>Cart</button>
+    <button id="mb-track" onclick="switchView('track')"><span>🚚</span>Track</button>
+    <button id="mb-account" onclick="handleAccountNav()"><span>👤</span>Account</button>
+  </nav>
+
+  <div class="toast" id="toast">Done</div>
+
+  <script>
+    /* =====================================================================
+       1. STUDIO-GRADE WHITE BACKGROUND PRODUCT ILLUSTRATIONS (3 ANGLES EACH)
+       ===================================================================== */
+    function getStudioSVG(artType, angle = 0) {
+      // angle: 0 = Front Studio, 1 = Side/Profile Angle, 2 = Detail/Zoom Tech View
+      if (artType === "earbuds") {
+        if (angle === 1) {
+          return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+            <ellipse cx="120" cy="158" rx="64" ry="8" fill="#F1F5F9"/>
+            <rect x="68" y="46" width="104" height="96" rx="28" fill="#111827"/>
+            <rect x="68" y="46" width="104" height="32" rx="16" fill="#1F2937"/>
+            <line x1="68" y1="78" x2="172" y2="78" stroke="#374151" stroke-width="2"/>
+            <circle cx="120" cy="108" r="5" fill="#2563EB"/>
+            <text x="120" y="132" text-anchor="middle" fill="#9CA3AF" font-family="Manrope,sans-serif" font-size="9" font-weight="700" letter-spacing="2">VEYRA ANC</text>
+          </svg>`;
+        }
+        if (angle === 2) {
+          return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+            <circle cx="120" cy="90" r="66" fill="#F5F6F8" stroke="#E5E7EB" stroke-width="1.5"/>
+            <rect x="94" y="42" width="52" height="96" rx="26" fill="#111827"/>
+            <circle cx="120" cy="68" r="14" fill="#2563EB"/>
+            <circle cx="120" cy="68" r="6" fill="#FFFFFF"/>
+            <text x="120" y="168" text-anchor="middle" fill="#6B7280" font-family="Inter,sans-serif" font-size="10" font-weight="600">32dB Hybrid ANC Acoustic Driver</text>
+          </svg>`;
+        }
+        return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+          <ellipse cx="120" cy="158" rx="70" ry="8" fill="#F1F5F9"/>
+          <rect x="74" y="54" width="92" height="88" rx="24" fill="#F5F6F8" stroke="#D1D5DB" stroke-width="2"/>
+          <path d="M74 78H166" stroke="#D1D5DB" stroke-width="2"/>
+          <rect x="86" y="34" width="22" height="58" rx="11" fill="#111827"/>
+          <circle cx="97" cy="46" r="6" fill="#2563EB"/>
+          <rect x="132" y="34" width="22" height="58" rx="11" fill="#111827"/>
+          <circle cx="143" cy="46" r="6" fill="#2563EB"/>
+          <circle cx="120" cy="108" r="4" fill="#2563EB"/>
+        </svg>`;
+      }
+
+      if (artType === "watch") {
+        if (angle === 1) {
+          return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+            <ellipse cx="120" cy="160" rx="55" ry="7" fill="#F1F5F9"/>
+            <rect x="98" y="20" width="44" height="140" rx="14" fill="#374151"/>
+            <rect x="84" y="48" width="72" height="84" rx="20" fill="#111827" stroke="#2563EB" stroke-width="2"/>
+            <rect x="156" y="74" width="6" height="18" rx="3" fill="#2563EB"/>
+            <text x="120" y="94" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-size="16" font-weight="800">10:09</text>
+          </svg>`;
+        }
+        if (angle === 2) {
+          return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+            <rect x="72" y="34" width="96" height="112" rx="24" fill="#111827"/>
+            <circle cx="120" cy="90" r="34" stroke="#2563EB" stroke-width="6" stroke-dasharray="165 50"/>
+            <text x="120" y="88" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-size="15" font-weight="800">74 BPM</text>
+            <text x="120" y="104" text-anchor="middle" fill="#93C5FD" font-family="Inter,sans-serif" font-size="9" font-weight="600">SpO2 99%</text>
+          </svg>`;
+        }
+        return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+          <ellipse cx="120" cy="162" rx="52" ry="7" fill="#F1F5F9"/>
+          <rect x="100" y="16" width="40" height="148" rx="10" fill="#1F2937"/>
+          <rect x="82" y="44" width="76" height="92" rx="20" fill="#111827"/>
+          <rect x="88" y="50" width="64" height="80" rx="15" fill="#0F172A" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="120" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-size="18" font-weight="800">09:41</text>
+          <text x="120" y="102" text-anchor="middle" fill="#60A5FA" font-family="Inter,sans-serif" font-size="9" font-weight="700">AMOLED HD</text>
+          <rect x="102" y="112" width="36" height="5" rx="2.5" fill="#2563EB"/>
+        </svg>`;
+      }
+
+      if (artType === "shoes") {
+        if (angle === 1) {
+          return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+            <ellipse cx="120" cy="152" rx="84" ry="8" fill="#F1F5F9"/>
+            <path d="M42 122C42 104 62 94 92 92L122 64L154 88C178 92 198 104 198 122H42Z" fill="#111827"/>
+            <path d="M38 122H202V136C202 141 198 144 192 144H48C42 144 38 141 38 136V122Z" fill="#F5F6F8" stroke="#D1D5DB" stroke-width="1.5"/>
+            <path d="M88 106L146 98" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+          </svg>`;
+        }
+        if (angle === 2) {
+          return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+            <rect x="52" y="56" width="136" height="68" rx="18" fill="#F5F6F8" stroke="#E5E7EB" stroke-width="1.5"/>
+            <rect x="68" y="76" width="104" height="28" rx="14" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-width="2"/>
+            <text x="120" y="94" text-anchor="middle" fill="#111827" font-family="Manrope,sans-serif" font-size="12" font-weight="800">AIR-CUSHION EVA SOLE</text>
+          </svg>`;
+        }
+        return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+          <ellipse cx="120" cy="154" rx="86" ry="8" fill="#F1F5F9"/>
+          <path d="M40 120C44 98 70 92 98 88L124 62L152 84C178 88 198 102 200 120H40Z" fill="#F5F6F8" stroke="#CBD5E1" stroke-width="2"/>
+          <path d="M36 120H204V134C204 140 199 144 192 144H48C41 144 36 140 36 134V120Z" fill="#111827"/>
+          <path d="M84 106C108 106 132 98 156 90" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+          <rect x="148" y="126" width="34" height="10" rx="5" fill="#2563EB"/>
+        </svg>`;
+      }
+
+      if (artType === "hoodie") {
+        if (angle === 1) {
+          return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+            <ellipse cx="120" cy="162" rx="64" ry="7" fill="#F1F5F9"/>
+            <path d="M76 42C76 26 96 18 120 18C144 18 164 26 164 42L184 82L166 92L158 72V150H82V72L74 92L56 82L76 42Z" fill="#1F2937"/>
+            <text x="120" y="92" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-size="11" font-weight="800" letter-spacing="3">VEYRA</text>
+          </svg>`;
+        }
+        if (angle === 2) {
+          return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+            <rect x="64" y="38" width="112" height="104" rx="18" fill="#111827"/>
+            <text x="120" y="86" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-size="16" font-weight="800">340 GSM</text>
+            <text x="120" y="106" text-anchor="middle" fill="#93C5FD" font-family="Inter,sans-serif" font-size="11" font-weight="600">100% Bio-Washed Fleece</text>
+          </svg>`;
+        }
+        return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+          <ellipse cx="120" cy="162" rx="66" ry="7" fill="#F1F5F9"/>
+          <path d="M84 36C84 22 100 16 120 16C140 16 156 22 156 36L186 76L168 88L156 68V150H84V68L72 88L54 76L84 36Z" fill="#111827"/>
+          <path d="M102 36C102 48 138 48 138 36" stroke="#374151" stroke-width="3"/>
+          <line x1="114" y1="45" x2="114" y2="66" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <line x1="126" y1="45" x2="126" y2="66" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <rect x="104" y="76" width="32" height="8" rx="4" fill="#2563EB"/>
+        </svg>`;
+      }
+
+      if (artType === "powerbank") {
+        return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+          <ellipse cx="120" cy="160" rx="54" ry="7" fill="#F1F5F9"/>
+          <rect x="82" y="28" width="76" height="122" rx="16" fill="#111827"/>
+          <rect x="94" y="42" width="52" height="24" rx="6" fill="#1F2937"/>
+          <text x="120" y="58" text-anchor="middle" fill="#60A5FA" font-family="Manrope,sans-serif" font-size="12" font-weight="800">100% PD</text>
+          <circle cx="120" cy="102" r="18" stroke="#2563EB" stroke-width="2.5"/>
+          <path d="M122 93L115 103H121L118 111L125 101H119L122 93Z" fill="#FFFFFF"/>
+        </svg>`;
+      }
+
+      if (artType === "backpack") {
+        return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+          <ellipse cx="120" cy="162" rx="58" ry="7" fill="#F1F5F9"/>
+          <path d="M104 30C104 20 136 20 136 30" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+          <rect x="76" y="34" width="88" height="118" rx="24" fill="#1F2937"/>
+          <rect x="86" y="82" width="68" height="58" rx="14" fill="#111827"/>
+          <line x1="86" y1="70" x2="154" y2="70" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      // Digital Bundle default
+      return `<svg class="studio-art" viewBox="0 0 240 180" fill="none">
+        <ellipse cx="120" cy="158" rx="68" ry="7" fill="#F1F5F9"/>
+        <rect x="58" y="34" width="124" height="112" rx="16" fill="#111827"/>
+        <rect x="70" y="46" width="100" height="58" rx="10" fill="#2563EB"/>
+        <polygon points="114,65 114,85 132,75" fill="#FFFFFF"/>
+        <text x="120" y="124" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-size="12" font-weight="800">CREATOR LUTS PRO</text>
+        <text x="120" y="138" text-anchor="middle" fill="#9CA3AF" font-family="Inter,sans-serif" font-size="9">4K • 120+ Assets</text>
+      </svg>`;
+    }
+
+    /* =====================================================================
+       2. INITIAL STORE DATA & LOCALSTORAGE
+       ===================================================================== */
+    const DEFAULT_CFG = {
+      storeName: "VEYRA",
+      whatsapp: "919876543210",
+      upiId: "veyra@upi",
+      razorpayKey: "",
+      gstPercent: 18,
+      freeDeliveryAbove: 499,
+      deliveryCharge: 49,
+      adminPin: "1234"
+    };
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 101,
+        name: "Veyra Pulse ANC Studio Pods",
+        category: "Electronics",
+        price: 1299,
+        mrp: 2999,
+        stock: 25,
+        rating: 4.8,
+        reviewsCount: 164,
+        tag: "Trending",
+        art: "earbuds",
+        image: "",
+        description: "32dB Hybrid Active Noise Cancellation, 42-hour battery life, quad-mic environmental noise cancellation, and low-latency gaming mode."
+      },
+      {
+        id: 102,
+        name: "Veyra Horizon AMOLED Smart Watch",
+        category: "Accessories",
+        price: 1899,
+        mrp: 4499,
+        stock: 16,
+        rating: 4.7,
+        reviewsCount: 112,
+        tag: "Best Seller",
+        art: "watch",
+        image: "",
+        description: "1.96-inch Always-On AMOLED display, Bluetooth 5.3 calling, continuous SpO2 & heart rate tracking, metallic aerospace bezel."
+      },
+      {
+        id: 103,
+        name: "Veyra AeroStride Cushion Runners",
+        category: "Shoes",
+        price: 1199,
+        mrp: 2599,
+        stock: 20,
+        rating: 4.6,
+        reviewsCount: 89,
+        tag: "Best Seller",
+        art: "shoes",
+        image: "",
+        description: "Engineered breathable knit upper with responsive Air-Cushion EVA midsole and high-traction rubber outsole for road running."
+      },
+      {
+        id: 104,
+        name: "Veyra Heavyweight 340 GSM Street Hoodie",
+        category: "Fashion",
+        price: 849,
+        mrp: 1799,
+        stock: 32,
+        rating: 4.9,
+        reviewsCount: 228,
+        tag: "New Arrival",
+        art: "hoodie",
+        image: "",
+        description: "Relaxed drop-shoulder silhouette crafted from 340 GSM bio-washed combed cotton fleece with double-lined hood."
+      },
+      {
+        id: 105,
+        name: "Veyra MagVolt 10000mAh 22.5W Power Bank",
+        category: "Electronics",
+        price: 999,
+        mrp: 2199,
+        stock: 14,
+        rating: 4.6,
+        reviewsCount: 74,
+        tag: "Special Offer",
+        art: "powerbank",
+        image: "",
+        description: "Ultra-compact 22.5W PD + QC 3.0 fast-charging power bank with digital LED percentage display and dual Type-C ports."
+      },
+      {
+        id: 106,
+        name: "Veyra Nomad 28L Anti-Theft Backpack",
+        category: "Accessories",
+        price: 699,
+        mrp: 1599,
+        stock: 19,
+        rating: 4.7,
+        reviewsCount: 135,
+        tag: "Trending",
+        art: "backpack",
+        image: "",
+        description: "Water-repellent ballistic weave backpack with padded 15.6-inch laptop sleeve, luggage strap, and hidden anti-theft pocket."
+      },
+      {
+        id: 107,
+        name: "Veyra Creator LUTs & Reels Bundle (4K)",
+        category: "Digital",
+        price: 149,
+        mrp: 699,
+        stock: 999,
+        rating: 4.9,
+        reviewsCount: 310,
+        tag: "Special Offer",
+        art: "digital",
+        image: "",
+        description: "Instant digital download: 120+ studio colour-grading LUTs, seamless transitions, and sound effects for CapCut, VN & Premiere."
+      },
+      {
+        id: 108,
+        name: "Veyra MonoCourt Minimal Sneakers",
+        category: "Shoes",
+        price: 949,
+        mrp: 1999,
+        stock: 5,
+        rating: 4.5,
+        reviewsCount: 61,
+        tag: "New Arrival",
+        art: "shoes",
+        image: "",
+        description: "Clean low-top court sneakers with memory-foam footbed and durable vulcanized sole for everyday smart-casual outfits."
+      }
+    ];
+
+    const INITIAL_USERS = [
+      {
+        id: "U-101",
+        name: "Aarav Sharma",
+        email: "demo@veyra.in",
+        phone: "9876543210",
+        password: "123456",
+        addresses: [
+          { name: "Aarav Sharma", phone: "9876543210", city: "Lucknow", pincode: "226001", street: "42 Gomti Nagar Extension, Sector 4" }
+        ]
+      }
+    ];
+
+    const INITIAL_ORDERS = [
+      {
+        id: "VYR-2026-1001",
+        userId: "U-101",
+        customerName: "Aarav Sharma",
+        customerPhone: "9876543210",
+        address: "42 Gomti Nagar Extension, Sector 4, Lucknow - 226001",
+        items: [{ id: 101, name: "Veyra Pulse ANC Studio Pods", price: 1299, qty: 1 }],
+        subtotal: 1299,
+        discount: 130,
+        gst: 210,
+        delivery: 0,
+        total: 1379,
+        paymentMethod: "UPI (Google Pay)",
+        paymentStatus: "Paid",
+        orderStatus: "Shipped",
+        returnReason: "",
+        date: "2026-12-13 15:20"
+      }
+    ];
+
+    const INITIAL_COUPONS = [
+      { code: "VEYRA10", type: "percent", value: 10, minOrder: 299, active: true },
+      { code: "FLAT200", type: "flat", value: 200, minOrder: 999, active: true }
+    ];
+
+    const INITIAL_REVIEWS = {
+      101: [
+        { user: "Rohan Verma", rating: 5, comment: "Noise cancellation aur mic clarity dono top-notch hain.", date: "2026-12-11" },
+        { user: "Sneha Gupta", rating: 5, comment: "Matte black case bilkul premium feel deta hai.", date: "2026-12-12" }
+      ]
+    };
+
+    function getLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+    function setLS(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    let cfg = getLS("veyra_cfg", DEFAULT_CFG);
+    let products = getLS("veyra_products", INITIAL_PRODUCTS);
+    let users = getLS("veyra_users", INITIAL_USERS);
+    let currentUser = localStorage.getItem("veyra_user") || "";
+    let cart = getLS("veyra_cart", []);
+    let wishlist = getLS("veyra_wish", [102]);
+    let recentIds = getLS("veyra_recent", [101, 104]);
+    let orders = getLS("veyra_orders", INITIAL_ORDERS);
+    let coupons = getLS("veyra_coupons", INITIAL_COUPONS);
+    let reviews = getLS("veyra_reviews", INITIAL_REVIEWS);
+
+    let appliedCoupon = "";
+    let activeProductId = 101;
+    let activeAngle = 0;
+    let paymentMode = "UPI";
+    let adminAuth = false;
+
+    /* =====================================================================
+       3. UI HELPERS, TOAST & NAVIGATION
+       ===================================================================== */
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyCoupon(code) {
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+      appliedCoupon = code;
+      toast(`Coupon ${code} copied & applied!`);
+    }
+
+    function triggerProgressBar() {
+      const bar = document.getElementById("topLoader");
+      bar.style.animation = "none";
+      void bar.offsetWidth;
+      bar.style.animation = "topProgress 0.55s ease-out forwards";
+    }
+
+    function switchView(name) {
+      triggerProgressBar();
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById(`view-${name}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".menu-link, .mobile-dock button").forEach(b => b.classList.remove("active"));
+      const m1 = document.getElementById(`mLink-${name}`);
+      if (m1) m1.classList.add("active");
+      const m2 = document.getElementById(`mb-${name}`);
+      if (m2) m2.classList.add("active");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (name === "home") renderHome();
+      if (name === "shop") renderShopWithSkeleton();
+      if (name === "wishlist") renderWishlist();
+      if (name === "cart") renderCart();
+      if (name === "checkout") renderCheckout();
+      if (name === "account") renderAccount();
+      if (name === "track") renderTrackOrder();
+      if (name === "admin") renderAdmin();
+    }
+
+    function updateNavCounts() {
+      const totalItems = cart.reduce((sum, x) => sum + x.qty, 0);
+      document.getElementById("cartBadge").textContent = totalItems;
+      document.getElementById("wishBadge").textContent = wishlist.length;
+      const u = users.find(x => x.id === currentUser);
+      document.getElementById("accountBtn").textContent = u ? `👤 ${u.name.split(" ")[0]}` : "Login";
+      document.getElementById("merchantUpiLabel").textContent = cfg.upiId;
+    }
+
+    /* =====================================================================
+       4. PRODUCT CARD & HOME PAGE RENDERING
+       ===================================================================== */
+    function renderVisual(p, angle = 0) {
+      if (p.image) {
+        return `<img src="${p.image}" alt="${p.name}" loading="lazy" />`;
+      }
+      return getStudioSVG(p.art || "earbuds", angle);
+    }
+
+    function productCardTemplate(p) {
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const liked = wishlist.includes(p.id);
+      const out = p.stock <= 0;
+      return `
+        <article class="product-card">
+          <div class="product-stage" onclick="openProduct(${p.id})">
+            ${renderVisual(p, 0)}
+            <span class="badge-discount">${off}% OFF</span>
+            ${p.tag ? `<span class="badge-collection">${p.tag}</span>` : ""}
+            <button class="btn-wish-icon" onclick="event.stopPropagation();toggleWish(${p.id})" title="Save to Wishlist">
+              ${liked ? "❤️" : "♡"}
+            </button>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">${p.category} ${out ? '• <span style="color:var(--danger)">Sold Out</span>' : ''}</div>
+            <h3 class="product-title" onclick="openProduct(${p.id})">${p.name}</h3>
+            <div class="product-rating"><strong>${p.rating} ★</strong> (${p.reviewsCount || 0} reviews)</div>
+            <div class="product-price-bar">
+              <span class="price-now">₹${p.price.toLocaleString("en-IN")}</span>
+              <span class="price-old">₹${p.mrp.toLocaleString("en-IN")}</span>
+            </div>
+            <div class="product-cta-group">
+              <button class="btn btn-outline" id="addBtn-${p.id}" onclick="addToCart(${p.id}, this)" ${out ? "disabled" : ""}>Add to Cart</button>
+              <button class="btn btn-primary" onclick="buyNow(${p.id})" ${out ? "disabled" : ""}>Buy Now</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const heroProd = products.find(p => p.id === 101) || products[0];
+      if (heroProd) {
+        document.getElementById("heroProductArt").innerHTML = renderVisual(heroProd, 0);
+      }
+
+      const byTag = (t) => {
+        const list = products.filter(p => p.tag === t);
+        return (list.length ? list : products).slice(0, 4).map(productCardTemplate).join("");
+      };
+
+      document.getElementById("homeTrendingGrid").innerHTML = byTag("Trending");
+      document.getElementById("homeBestGrid").innerHTML = byTag("Best Seller");
+      document.getElementById("homeOffersGrid").innerHTML = byTag("Special Offer");
+      document.getElementById("homeNewGrid").innerHTML = byTag("New Arrival");
+
+      const recProds = recentIds.map(id => products.find(p => p.id === id)).filter(Boolean).slice(0, 4);
+      const block = document.getElementById("recentBlock");
+      if (recProds.length) {
+        block.style.display = "block";
+        document.getElementById("homeRecentGrid").innerHTML = recProds.map(productCardTemplate).join("");
+      } else {
+        block.style.display = "none";
+      }
+    }
+
+    /* =====================================================================
+       5. SHOP FILTERS, SKELETON LOADING & SORTING
+       ===================================================================== */
+    function openShop(cat) {
+      document.getElementById("fCategory").value = cat;
+      document.getElementById("fTag").value = "All";
+      switchView("shop");
+    }
+
+    function openShopTag(tag) {
+      document.getElementById("fCategory").value = "All";
+      document.getElementById("fTag").value = tag;
+      switchView("shop");
+    }
+
+    function handleSearch() {
+      if (!document.getElementById("view-shop").classList.contains("active")) {
+        switchView("shop");
+      } else {
+        renderShopItems();
+      }
+    }
+
+    function renderShopWithSkeleton() {
+      const grid = document.getElementById("shopGrid");
+      grid.innerHTML = Array(4).fill(`
+        <div class="product-card" style="padding:14px;">
+          <div class="skeleton" style="height:185px;margin-bottom:12px;"></div>
+          <div class="skeleton" style="height:14px;width:45%;margin-bottom:8px;"></div>
+          <div class="skeleton" style="height:18px;width:85%;margin-bottom:12px;"></div>
+          <div class="skeleton" style="height:36px;width:100%;"></div>
+        </div>
+      `).join("");
+      setTimeout(renderShopItems, 180);
+    }
+
+    function renderShopItems() {
+      const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+      const cat = document.getElementById("fCategory").value;
+      const price = document.getElementById("fPrice").value;
+      const tag = document.getElementById("fTag").value;
+      const sort = document.getElementById("fSort").value;
+      const stockOnly = document.getElementById("fInStock").checked;
+
+      let filtered = products.filter(p => {
+        const mQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q);
+        const mCat = cat === "All" || p.category === cat;
+        const mTag = tag === "All" || p.tag === tag;
+        const mStock = !stockOnly || p.stock > 0;
+        let mPrice = true;
+        if (price === "under500") mPrice = p.price < 500;
+        else if (price === "500to1500") mPrice = p.price >= 500 && p.price <= 1500;
+        else if (price === "above1500") mPrice = p.price > 1500;
+        return mQ && mCat && mTag && mStock && mPrice;
+      });
+
+      if (sort === "lowHigh") filtered.sort((a, b) => a.price - b.price);
+      else if (sort === "highLow") filtered.sort((a, b) => b.price - a.price);
+      else if (sort === "rating") filtered.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById("shopHeading").textContent = cat === "All" ? "All Products" : `${cat} Collection`;
+      document.getElementById("shopCountLabel").textContent = `${filtered.length} product(s) available`;
+      document.getElementById("shopGrid").innerHTML = filtered.length
+        ? filtered.map(productCardTemplate).join("")
+        : `<p style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-muted);">No products match these filters.</p>`;
+    }
+
+    /* =====================================================================
+       6. PRODUCT DETAILS GALLERY, INTERACTIVE ZOOM & REVIEWS
+       ===================================================================== */
+    function openProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      activeProductId = id;
+      activeAngle = 0;
+
+      recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 6);
+      setLS("veyra_recent", recentIds);
+
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const liked = wishlist.includes(p.id);
+
+      document.getElementById("pdMainCard").innerHTML = `
+        <div class="pd-layout">
+          <div class="gallery-wrapper">
+            <div class="zoom-stage" id="zoomStage" onmousemove="moveZoom(event)" onmouseleave="resetZoom()" onclick="toggleTapZoom(event)">
+              <div class="zoom-target" id="zoomTarget">${renderVisual(p, 0)}</div>
+              <span class="zoom-hint" id="zoomHint">🔍 Hover or Tap to Zoom</span>
+            </div>
+            <div class="thumb-strip">
+              <button class="thumb-btn active" id="th-0" onclick="selectGalleryAngle(0)">
+                <strong>Angle 1</strong><span>Studio Front</span>
+              </button>
+              <button class="thumb-btn" id="th-1" onclick="selectGalleryAngle(1)">
+                <strong>Angle 2</strong><span>Profile View</span>
+              </button>
+              <button class="thumb-btn" id="th-2" onclick="selectGalleryAngle(2)">
+                <strong>Angle 3</strong><span>Tech Detail</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+              <span style="background:var(--bg-secondary);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;color:var(--primary);">${p.category}</span>
+              ${p.tag ? `<span style="background:var(--accent-tint);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;color:var(--accent);">${p.tag}</span>` : ""}
+            </div>
+            <h1 style="font-size:26px;font-weight:800;margin-bottom:8px;">${p.name}</h1>
+            <div style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">
+              <strong style="color:var(--primary);">${p.rating} ★</strong> &bull; ${p.reviewsCount || 0} Verified Ratings
+            </div>
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:14px;">
+              <span style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--primary);">₹${p.price.toLocaleString("en-IN")}</span>
+              <span style="font-size:16px;color:var(--text-muted);text-decoration:line-through;">₹${p.mrp.toLocaleString("en-IN")}</span>
+              <span style="background:var(--success-bg);color:var(--success);font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;">Save ${off}%</span>
+            </div>
+            <p style="font-size:14px;color:var(--text-body);margin-bottom:16px;">${p.description}</p>
+            <div style="background:var(--bg-secondary);padding:12px 14px;border-radius:10px;font-size:13px;margin-bottom:18px;">
+              <div>Availability: <strong style="color:${p.stock > 0 ? 'var(--success)' : 'var(--danger)'};">${p.stock > 0 ? `In Stock (${p.stock} units)` : 'Out of Stock'}</strong></div>
+              <div style="color:var(--text-muted);margin-top:3px;">✓ Free Delivery above ₹499 &bull; ✓ 7-Day Easy Return &amp; Replacement</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="addToCart(${p.id}, this)" ${p.stock <= 0 ? "disabled" : ""}>Add to Cart</button>
+              <button class="btn btn-accent" onclick="buyNow(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>Buy Now →</button>
+              <button class="btn btn-outline" onclick="toggleWish(${p.id});openProduct(${p.id});">${liked ? "❤️ Saved" : "♡ Wishlist"}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderPdReviews(id);
+      const related = products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+      document.getElementById("pdRelatedGrid").innerHTML = (related.length ? related : products.filter(x => x.id !== p.id).slice(0, 4)).map(productCardTemplate).join("");
+
+      switchView("product");
+    }
+
+    function selectGalleryAngle(idx) {
+      activeAngle = idx;
+      const p = products.find(x => x.id === activeProductId);
+      if (!p) return;
+      document.getElementById("zoomTarget").innerHTML = renderVisual(p, idx);
+      [0, 1, 2].forEach(i => {
+        const el = document.getElementById(`th-${i}`);
+        if (el) el.classList.toggle("active", i === idx);
+      });
+      resetZoom();
+    }
+
+    let tapZoomActive = false;
+    function moveZoom(e) {
+      const stage = document.getElementById("zoomStage");
+      const target = document.getElementById("zoomTarget");
+      if (!stage || !target) return;
+      const rect = stage.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      target.style.transformOrigin = `${x}% ${y}%`;
+      target.style.transform = "scale(1.75)";
+      stage.classList.add("zoomed");
+    }
+    function resetZoom() {
+      tapZoomActive = false;
+      const stage = document.getElementById("zoomStage");
+      const target = document.getElementById("zoomTarget");
+      if (target) {
+        target.style.transformOrigin = "center center";
+        target.style.transform = "scale(1)";
+      }
+      if (stage) stage.classList.remove("zoomed");
+    }
+    function toggleTapZoom(e) {
+      tapZoomActive = !tapZoomActive;
+      if (tapZoomActive) moveZoom(e);
+      else resetZoom();
+    }
+
+    function renderPdReviews(id) {
+      const list = reviews[id] || [];
+      const box = document.getElementById("pdReviewsList");
+      box.innerHTML = list.length ? list.map(r => `
+        <div style="padding:12px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;">
+            <strong>${r.user} <span style="color:var(--accent);margin-left:6px;">${"★".repeat(r.rating)}</span></strong>
+            <span style="font-size:12px;color:var(--text-muted);">${r.date}</span>
+          </div>
+          <p style="margin-top:4px;">${r.comment}</p>
+        </div>
+      `).join("") : `<p style="color:var(--text-muted);">No reviews yet. Be the first to review this item.</p>`;
+    }
+
+    function postProductReview() {
+      const user = document.getElementById("rUser").value.trim() || "Verified Customer";
+      const rating = parseInt(document.getElementById("rStars").value, 10);
+      const comment = document.getElementById("rText").value.trim();
+      if (!comment) return toast("Please enter a review comment");
+      if (!reviews[activeProductId]) reviews[activeProductId] = [];
+      reviews[activeProductId].unshift({ user, rating, comment, date: new Date().toISOString().slice(0, 10) });
+      setLS("veyra_reviews", reviews);
+      const p = products.find(x => x.id === activeProductId);
+      if (p) {
+        p.reviewsCount = (p.reviewsCount || 0) + 1;
+        setLS("veyra_products", products);
+      }
+      document.getElementById("rText").value = "";
+      toast("Review published!");
+      openProduct(activeProductId);
+    }
+
+    /* =====================================================================
+       7. WISHLIST, CART & BILLING
+       ===================================================================== */
+    function toggleWish(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(x => x !== id);
+        toast("Removed from Wishlist");
+      } else {
+        wishlist.push(id);
+        toast("Added to Wishlist");
+      }
+      setLS("veyra_wish", wishlist);
+      updateNavCounts();
+      if (document.getElementById("view-home").classList.contains("active")) renderHome();
+      if (document.getElementById("view-shop").classList.contains("active")) renderShopItems();
+      if (document.getElementById("view-wishlist").classList.contains("active")) renderWishlist();
+    }
+
+    function renderWishlist() {
+      const items = wishlist.map(id => products.find(p => p.id === id)).filter(Boolean);
+      document.getElementById("wishlistGrid").innerHTML = items.length
+        ? items.map(productCardTemplate).join("")
+        : `<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text-muted);">Your wishlist is currently empty.</p>`;
+    }
+
+    function addToCart(id, btnEl) {
+      const p = products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return toast("Out of stock");
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty + 1 > p.stock) return toast("Maximum stock reached");
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      setLS("veyra_cart", cart);
+      updateNavCounts();
+
+      // Add-to-Cart Button & Badge Animation
+      const cartBtn = document.getElementById("headerCartBtn");
+      cartBtn.classList.remove("pop-anim");
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add("pop-anim");
+
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = "✓ Added";
+        btnEl.style.borderColor = "var(--success)";
+        btnEl.style.color = "var(--success)";
+        setTimeout(() => {
+          btnEl.textContent = orig;
+          btnEl.style.borderColor = "";
+          btnEl.style.color = "";
+        }, 950);
+      }
+      toast(`${p.name} added to cart`);
+    }
+
+    function buyNow(id) {
+      addToCart(id);
+      switchView("checkout");
+    }
+
+    function changeCartQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      const p = products.find(x => x.id === id);
+      if (!item || !p) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      else if (item.qty > p.stock) {
+        item.qty = p.stock;
+        toast("Max stock reached");
+      }
+      setLS("veyra_cart", cart);
+      updateNavCounts();
+      renderCart();
+    }
+
+    function computeBill() {
+      let subtotal = 0;
+      const lines = [];
+      cart.forEach(item => {
+        const p = products.find(x => x.id === item.id);
+        if (p) {
+          subtotal += p.price * item.qty;
+          lines.push({ ...p, qty: item.qty });
+        }
+      });
+
+      let discount = 0;
+      const cp = coupons.find(c => c.code === appliedCoupon && c.active);
+      if (cp && subtotal >= cp.minOrder) {
+        discount = cp.type === "percent" ? Math.round((subtotal * cp.value) / 100) : cp.value;
+      } else if (appliedCoupon) {
+        appliedCoupon = "";
+      }
+
+      const taxable = Math.max(0, subtotal - discount);
+      const gst = Math.round((taxable * cfg.gstPercent) / 100);
+      const delivery = (taxable === 0 || taxable >= cfg.freeDeliveryAbove) ? 0 : cfg.deliveryCharge;
+      const total = taxable + gst + delivery;
+      return { lines, subtotal, discount, gst, delivery, total };
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("couponField").value.trim().toUpperCase();
+      const { subtotal } = computeBill();
+      const cp = coupons.find(c => c.code === code && c.active);
+      if (!cp) return toast("Invalid coupon code");
+      if (subtotal < cp.minOrder) return toast(`Minimum order ₹${cp.minOrder} required`);
+      appliedCoupon = code;
+      toast(`Coupon ${code} applied!`);
+      renderCart();
+    }
+
+    function renderCart() {
+      const { lines, subtotal, discount, gst, delivery, total } = computeBill();
+      const box = document.getElementById("cartListContainer");
+
+      box.innerHTML = lines.length ? lines.map(i => `
+        <div class="cart-item-row">
+          <div>
+            <strong style="color:var(--primary);">${i.name}</strong>
+            <div style="font-size:12.5px;color:var(--text-muted);">₹${i.price} &times; ${i.qty} = <strong style="color:var(--primary);">₹${i.price * i.qty}</strong></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="qty-stepper">
+              <button onclick="changeCartQty(${i.id}, -1)">-</button>
+              <span>${i.qty}</span>
+              <button onclick="changeCartQty(${i.id}, 1)">+</button>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="changeCartQty(${i.id}, -999)">Remove</button>
+          </div>
+        </div>
+      `).join("") : `<p style="padding:28px 0;text-align:center;color:var(--text-muted);">Your shopping cart is empty.</p>`;
+
+      document.getElementById("couponHintText").innerHTML = coupons.filter(c => c.active)
+        .map(c => `<strong>${c.code}</strong> (${c.type === 'percent' ? c.value + '%' : '₹' + c.value} off on ₹${c.minOrder}+)`).join(" &bull; ");
+
+      document.getElementById("bSub").textContent = `₹${subtotal.toLocaleString("en-IN")}`;
+      document.getElementById("bDisc").textContent = `-₹${discount.toLocaleString("en-IN")}`;
+      document.getElementById("bDel").textContent = delivery === 0 ? "FREE" : `₹${delivery}`;
+      document.getElementById("bGstPct").textContent = cfg.gstPercent;
+      document.getElementById("bGst").textContent = `₹${gst.toLocaleString("en-IN")}`;
+      document.getElementById("bTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+    }
+
+    function goToCheckout() {
+      if (!cart.length) return toast("Add products to cart first");
+      switchView("checkout");
+    }
+
+    /* =====================================================================
+       8. CHECKOUT & PAYMENTS
+       ===================================================================== */
+    function renderCheckout() {
+      const { lines, subtotal, discount, gst, delivery, total } = computeBill();
+      if (!lines.length) {
+        switchView("cart");
+        return;
+      }
+
+      document.getElementById("chkSummaryItems").innerHTML = lines.map(i => `
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+          <span>${i.name} (x${i.qty})</span>
+          <strong>₹${i.price * i.qty}</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("sSub").textContent = `₹${subtotal}`;
+      document.getElementById("sDisc").textContent = `-₹${discount}`;
+      document.getElementById("sDel").textContent = delivery === 0 ? "FREE" : `₹${delivery}`;
+      document.getElementById("sGst").textContent = `₹${gst}`;
+      document.getElementById("sTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+
+      const u = users.find(x => x.id === currentUser);
+      const chips = document.getElementById("savedAddrChips");
+      if (u && u.addresses && u.addresses.length) {
+        chips.innerHTML = u.addresses.map((a, idx) => `
+          <button type="button" class="btn btn-outline btn-sm" style="margin-right:6px;" onclick="useSavedAddr(${idx})">📍 ${a.city} (${a.pincode})</button>
+        `).join("");
+        useSavedAddr(0);
+      } else {
+        chips.innerHTML = "";
+        if (u) {
+          document.getElementById("oName").value = u.name;
+          document.getElementById("oPhone").value = u.phone;
+        }
+      }
+    }
+
+    function useSavedAddr(idx) {
+      const u = users.find(x => x.id === currentUser);
+      if (!u || !u.addresses[idx]) return;
+      const a = u.addresses[idx];
+      document.getElementById("oName").value = a.name;
+      document.getElementById("oPhone").value = a.phone;
+      document.getElementById("oCity").value = a.city;
+      document.getElementById("oPin").value = a.pincode;
+      document.getElementById("oAddr").value = a.street;
+    }
+
+    function choosePayment(mode) {
+      paymentMode = mode;
+      document.querySelectorAll(".pay-card").forEach(c => c.classList.remove("selected"));
+      document.getElementById(`pCard-${mode}`).classList.add("selected");
+    }
+
+    function launchUpi(app) {
+      const { total } = computeBill();
+      const link = `upi://pay?pa=${encodeURIComponent(cfg.upiId)}&pn=${encodeURIComponent(cfg.storeName)}&am=${total}&cu=INR&tn=${encodeURIComponent(app + " Payment")}`;
+      toast(`Opening ${app} for ₹${total}...`);
+      window.location.href = link;
+    }
+
+    function confirmOrder() {
+      const name = document.getElementById("oName").value.trim();
+      const phone = document.getElementById("oPhone").value.trim();
+      const city = document.getElementById("oCity").value.trim();
+      const pin = document.getElementById("oPin").value.trim();
+      const addr = document.getElementById("oAddr").value.trim();
+
+      if (!name || !phone || !city || !pin || !addr) {
+        return toast("Please complete all shipping fields");
+      }
+
+      const { lines, subtotal, discount, gst, delivery, total } = computeBill();
+      const orderId = "VYR-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+      let payLabel = paymentMode;
+      if (paymentMode === "NetBanking") payLabel = `Net Banking (${document.getElementById("nbBank").value})`;
+      if (paymentMode === "UPI") {
+        const utr = document.getElementById("utrInput").value.trim();
+        payLabel = utr ? `UPI (UTR: ${utr})` : "UPI";
+      }
+
+      const newOrd = {
+        id: orderId,
+        userId: currentUser || "GUEST",
+        customerName: name,
+        customerPhone: phone,
+        address: `${addr}, ${city} - ${pin}`,
+        items: lines.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+        subtotal,
+        discount,
+        gst,
+        delivery,
+        total,
+        paymentMethod: payLabel,
+        paymentStatus: paymentMode === "COD" ? "Pending (COD)" : "Paid",
+        orderStatus: "Order Placed",
+        returnReason: "",
+        date: new Date().toISOString().slice(0, 16).replace("T", " ")
+      };
+
+      lines.forEach(item => {
+        const p = products.find(x => x.id === item.id);
+        if (p) p.stock = Math.max(0, p.stock - item.qty);
+      });
+      setLS("veyra_products", products);
+
+      orders.unshift(newOrd);
+      setLS("veyra_orders", orders);
+
+      cart = [];
+      appliedCoupon = "";
+      setLS("veyra_cart", cart);
+      updateNavCounts();
+
+      toast(`Order ${orderId} confirmed!`);
+      document.getElementById("trackIdField").value = orderId;
+      switchView("track");
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById("oName").value.trim() || "Customer";
+      const phone = document.getElementById("oPhone").value.trim() || "";
+      const city = document.getElementById("oCity").value.trim() || "";
+      const pin = document.getElementById("oPin").value.trim() || "";
+      const addr = document.getElementById("oAddr").value.trim() || "";
+      const { lines, total } = computeBill();
+      const itemStr = lines.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} = ₹${i.price * i.qty}`).join("\n");
+      const msg = `*New Order — ${cfg.storeName}*\n\n${itemStr}\n\n*Total (incl. GST): ₹${total}*\nPayment: ${paymentMode}\n\n*Delivery:*\n${name} (${phone})\n${addr}, ${city} - ${pin}`;
+      window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    /* =====================================================================
+       9. ACCOUNT, TRACKING & INFO PAGES
+       ===================================================================== */
+    function handleAccountNav() {
+      switchView(currentUser ? "account" : "auth");
+    }
+
+    function toggleAuthMode(mode) {
+      document.getElementById("authTabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("authTabSignup").classList.toggle("active", mode === "signup");
+      document.getElementById("boxLogin").style.display = mode === "login" ? "block" : "none";
+      document.getElementById("boxSignup").style.display = mode === "signup" ? "block" : "none";
+    }
+
+    function doLogin() {
+      const id = document.getElementById("inLoginId").value.trim().toLowerCase();
+      const pass = document.getElementById("inLoginPass").value;
+      const u = users.find(x => (x.email.toLowerCase() === id || x.phone === id) && x.password === pass);
+      if (!u) return toast("Invalid email/phone or password");
+      currentUser = u.id;
+      localStorage.setItem("veyra_user", currentUser);
+      updateNavCounts();
+      toast(`Welcome back, ${u.name}`);
+      switchView("account");
+    }
+
+    function doSignup() {
+      const name = document.getElementById("upName").value.trim();
+      const email = document.getElementById("upEmail").value.trim();
+      const phone = document.getElementById("upPhone").value.trim();
+      const password = document.getElementById("upPass").value;
+      if (!name || !email || !phone || password.length < 4) return toast("Please fill all required fields");
+      const newUser = { id: "U-" + Date.now(), name, email, phone, password, addresses: [] };
+      users.push(newUser);
+      setLS("veyra_users", users);
+      currentUser = newUser.id;
+      localStorage.setItem("veyra_user", currentUser);
+      updateNavCounts();
+      toast("Account created!");
+      switchView("account");
+    }
+
+    function doLogout() {
+      currentUser = "";
+      localStorage.removeItem("veyra_user");
+      updateNavCounts();
+      toast("Signed out");
+      switchView("home");
+    }
+
+    function switchAccTab(tab, btn) {
+      document.querySelectorAll("#view-account .tab-pill").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["orders", "addresses", "profile"].forEach(t => {
+        document.getElementById(`accPane-${t}`).style.display = t === tab ? "block" : "none";
+      });
+    }
+
+    function renderAccount() {
+      const u = users.find(x => x.id === currentUser);
+      if (!u) return switchView("auth");
+      document.getElementById("userGreeting").textContent = `Welcome, ${u.name}`;
+
+      const myOrders = orders.filter(o => o.userId === u.id || o.customerPhone === u.phone);
+      document.getElementById("accPane-orders").innerHTML = myOrders.length ? myOrders.map(o => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <strong>${o.id} <span style="font-weight:400;color:var(--text-muted);font-size:12px;">(${o.date})</span></strong>
+            <span style="background:var(--accent-tint);color:var(--accent);padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;">${o.orderStatus}</span>
+          </div>
+          <p style="font-size:13px;margin-bottom:8px;">${o.items.map(i => `${i.name} (x${i.qty})`).join(", ")}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>₹${o.total} &bull; ${o.paymentStatus}</strong>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="document.getElementById('trackIdField').value='${o.id}';switchView('track');">Track</button>
+              <button class="btn btn-outline btn-sm" onclick="requestReturn('${o.id}')">Return / Refund</button>
+            </div>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--text-muted);">No orders found yet.</p>`;
+
+      document.getElementById("accPane-addresses").innerHTML = `
+        ${(u.addresses || []).map((a, idx) => `
+          <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>${a.name} (${a.phone})</strong><p style="font-size:12.5px;color:var(--text-muted);">${a.street}, ${a.city} - ${a.pincode}</p></div>
+            <button class="btn btn-danger btn-sm" onclick="removeSavedAddr(${idx})">Delete</button>
+          </div>
+        `).join("")}
+        <h4 style="margin:14px 0 8px;">Add New Address</h4>
+        <div class="form-grid">
+          <div class="field"><label>Name</label><input type="text" id="naName" value="${u.name}" /></div>
+          <div class="field"><label>Phone</label><input type="tel" id="naPhone" value="${u.phone}" /></div>
+          <div class="field"><label>City</label><input type="text" id="naCity" placeholder="City" /></div>
+          <div class="field"><label>Pincode</label><input type="text" id="naPin" placeholder="Pincode" /></div>
+        </div>
+        <div class="field"><label>Street Address</label><input type="text" id="naStreet" placeholder="House no, street, area" /></div>
+        <button class="btn btn-primary" onclick="saveNewAddr()">Save Address</button>
+      `;
+
+      document.getElementById("accPane-profile").innerHTML = `
+        <div class="form-grid">
+          <div class="field"><label>Full Name</label><input type="text" id="pfName" value="${u.name}" /></div>
+          <div class="field"><label>Email</label><input type="email" value="${u.email}" disabled /></div>
+          <div class="field"><label>Mobile</label><input type="tel" id="pfPhone" value="${u.phone}" /></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveProfile()">Update Profile</button>
+      `;
+    }
+
+    function saveNewAddr() {
+      const u = users.find(x => x.id === currentUser);
+      const name = document.getElementById("naName").value.trim();
+      const phone = document.getElementById("naPhone").value.trim();
+      const city = document.getElementById("naCity").value.trim();
+      const pincode = document.getElementById("naPin").value.trim();
+      const street = document.getElementById("naStreet").value.trim();
+      if (!name || !phone || !city || !pincode || !street) return toast("Fill all address fields");
+      u.addresses.push({ name, phone, city, pincode, street });
+      setLS("veyra_users", users);
+      toast("Address added");
+      renderAccount();
+    }
+
+    function removeSavedAddr(idx) {
+      const u = users.find(x => x.id === currentUser);
+      u.addresses.splice(idx, 1);
+      setLS("veyra_users", users);
+      renderAccount();
+    }
+
+    function saveProfile() {
+      const u = users.find(x => x.id === currentUser);
+      u.name = document.getElementById("pfName").value.trim() || u.name;
+      u.phone = document.getElementById("pfPhone").value.trim() || u.phone;
+      setLS("veyra_users", users);
+      updateNavCounts();
+      toast("Profile updated");
+    }
+
+    function requestReturn(orderId) {
+      const o = orders.find(x => x.id === orderId);
+      if (!o) return;
+      const reason = prompt("Reason for Return / Refund:");
+      if (!reason) return;
+      o.orderStatus = "Return Requested";
+      o.returnReason = reason;
+      setLS("veyra_orders", orders);
+      toast("Return & refund request logged");
+      renderAccount();
+    }
+
+    function renderTrackOrder() {
+      const q = document.getElementById("trackIdField").value.trim().toUpperCase();
+      const id = q || (orders[0] ? orders[0].id : "");
+      if (!q && id) document.getElementById("trackIdField").value = id;
+      const o = orders.find(x => x.id.toUpperCase() === id);
+      const out = document.getElementById("trackOutput");
+      if (!o) {
+        out.innerHTML = `<p style="color:var(--danger);">Order ID not found. Try <strong>VYR-2026-1001</strong>.</p>`;
+        return;
+      }
+      const steps = ["Order Placed", "Confirmed", "Shipped", "Out for Delivery", "Delivered"];
+      let idx = steps.indexOf(o.orderStatus);
+      if (idx === -1) idx = 2;
+
+      out.innerHTML = `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div><strong>${o.id}</strong><p style="font-size:12.5px;color:var(--text-muted);">${o.customerName} &bull; ${o.address}</p></div>
+            <div><span style="background:var(--accent-tint);color:var(--accent);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">${o.orderStatus}</span></div>
+          </div>
+          <div class="track-bar">
+            ${steps.map((s, i) => `<div class="track-node ${i <= idx ? 'done' : ''}">${i <= idx ? '✓ ' : ''}${s}</div>`).join("")}
+          </div>
+          <p style="font-size:13px;"><strong>Items:</strong> ${o.items.map(i => `${i.name} (x${i.qty})`).join(", ")} &bull; <strong>Total: ₹${o.total}</strong></p>
+        </div>
+      `;
+    }
+
+    function openInfoTab(tab) {
+      switchView("info");
+      document.querySelectorAll("#view-info .tab-pill").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById(`iTab-${tab}`);
+      if (btn) btn.classList.add("active");
+      const body = document.getElementById("infoBody");
+
+      if (tab === "about") {
+        body.innerHTML = `<h3 style="margin-bottom:8px;">About VEYRA</h3><p style="margin-bottom:10px;">VEYRA is a modern direct-to-consumer shopping storefront focused on minimalist design, studio-verified electronics, heavyweight everyday apparel, and performance footwear.</p><p>Built with a mobile-first checkout experience supporting UPI, Cards, Net Banking, and Cash on Delivery across India.</p>`;
+      } else if (tab === "support") {
+        body.innerHTML = `<h3 style="margin-bottom:8px;">Customer Support, Returns &amp; Refunds</h3><p style="margin-bottom:12px;">All physical orders carry a 7-day return &amp; replacement window from the date of delivery. For instant assistance, reach our support desk on WhatsApp.</p><a class="btn btn-accent" href="https://wa.me/${cfg.whatsapp}" target="_blank" rel="noopener">💬 Contact Support on WhatsApp</a>`;
+      } else if (tab === "privacy") {
+        body.innerHTML = `<h3 style="margin-bottom:8px;">Privacy Policy</h3><p>Customer contact details and shipping addresses are used exclusively for order fulfillment, GST invoicing, and delivery notifications. We never sell or rent customer data to third parties.</p>`;
+      } else {
+        body.innerHTML = `<h3 style="margin-bottom:8px;">Terms &amp; Conditions</h3><p>All prices are listed in INR with applicable GST calculated transparently prior to payment. Returned items must be unused with original tags and packaging intact.</p>`;
+      }
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      document.getElementById("newsEmail").value = "";
+      toast("Subscribed! Use code VEYRA10 for 10% OFF.");
+    }
+
+    /* =====================================================================
+       10. TRANSPARENT PNG LOGO GENERATOR (4 VERSIONS)
+       ===================================================================== */
+    function downloadLogoPNG(variant) {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      if (variant === "icon") {
+        canvas.width = 512;
+        canvas.height = 512;
+        ctx.fillStyle = "#111827";
+        roundRect(ctx, 0, 0, 512, 512, 120);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.moveTo(144, 152);
+        ctx.lineTo(256, 384);
+        ctx.lineTo(368, 152);
+        ctx.lineTo(308, 152);
+        ctx.lineTo(256, 268);
+        ctx.lineTo(204, 152);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#2563EB";
+        ctx.beginPath();
+        ctx.arc(256, 120, 32, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (variant === "main") {
+        canvas.width = 600;
+        canvas.height = 420;
+        ctx.fillStyle = "#111827";
+        roundRect(ctx, 224, 36, 152, 152, 38);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.moveTo(266, 80);
+        ctx.lineTo(300, 152);
+        ctx.lineTo(334, 80);
+        ctx.lineTo(316, 80);
+        ctx.lineTo(300, 116);
+        ctx.lineTo(284, 80);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#2563EB";
+        ctx.beginPath();
+        ctx.arc(300, 68, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#111827";
+        ctx.font = "800 64px Manrope, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("VEYRA", 300, 270);
+        ctx.fillStyle = "#6B7280";
+        ctx.font = "600 20px Inter, sans-serif";
+        ctx.fillText("ELEVATED ESSENTIALS", 300, 312);
+      } else if (variant === "horizontal") {
+        canvas.width = 760;
+        canvas.height = 200;
+        ctx.fillStyle = "#111827";
+        roundRect(ctx, 24, 28, 144, 144, 34);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.moveTo(64, 68);
+        ctx.lineTo(96, 136);
+        ctx.lineTo(128, 68);
+        ctx.lineTo(111, 68);
+        ctx.lineTo(96, 102);
+        ctx.lineTo(81, 68);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#2563EB";
+        ctx.beginPath();
+        ctx.arc(96, 56, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#111827";
+        ctx.font = "800 72px Manrope, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("VEYRA", 196, 114);
+        ctx.fillStyle = "#2563EB";
+        ctx.font = "700 22px Inter, sans-serif";
+        ctx.fillText("OFFICIAL ONLINE STORE", 200, 152);
+      } else {
+        // Transparent Watermark PNG (no solid box background)
+        canvas.width = 720;
+        canvas.height = 180;
+        ctx.fillStyle = "#111827";
+        ctx.beginPath();
+        ctx.moveTo(36, 44);
+        ctx.lineTo(78, 136);
+        ctx.lineTo(120, 44);
+        ctx.lineTo(100, 44);
+        ctx.lineTo(78, 94);
+        ctx.lineTo(56, 44);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#2563EB";
+        ctx.beginPath();
+        ctx.arc(78, 32, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#111827";
+        ctx.font = "800 78px Manrope, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("VEYRA", 148, 120);
+      }
+
+      const url = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `VEYRA_Logo_${variant}.png`;
+      a.click();
+      toast(`Downloaded VEYRA_Logo_${variant}.png`);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    /* =====================================================================
+       11. OWNER ADMIN DASHBOARD
+       ===================================================================== */
+    function verifyAdminPin() {
+      const pin = document.getElementById("pinField").value.trim();
+      if (pin !== cfg.adminPin) return toast("Wrong Admin PIN");
+      adminAuth = true;
+      renderAdmin();
+    }
+    function lockAdminPanel() {
+      adminAuth = false;
+      renderAdmin();
+    }
+
+    function switchAdmTab(tab, btn) {
+      document.querySelectorAll("#adminWorkspace .tab-pill").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["catalog", "orders", "customers", "coupons", "reports", "settings"].forEach(t => {
+        document.getElementById(`admPane-${t}`).style.display = t === tab ? "block" : "none";
+      });
+    }
+
+    function renderAdmin() {
+      document.getElementById("adminGate").style.display = adminAuth ? "none" : "block";
+      document.getElementById("adminWorkspace").style.display = adminAuth ? "block" : "none";
+      if (!adminAuth) return;
+
+      const revenue = orders.reduce((s, o) => s + o.total, 0);
+      document.getElementById("adminKpiRow").innerHTML = `
+        <div class="kpi-box"><span>Total Sales</span><h3>₹${revenue.toLocaleString("en-IN")}</h3></div>
+        <div class="kpi-box"><span>Total Orders</span><h3>${orders.length}</h3></div>
+        <div class="kpi-box"><span>Total Customers</span><h3>${users.length}</h3></div>
+        <div class="kpi-box"><span>Total Products</span><h3>${products.length}</h3></div>
+      `;
+
+      renderAdmCatalog();
+      renderAdmOrders();
+      renderAdmCustomers();
+      renderAdmCoupons();
+      renderAdmReports();
+      renderAdmSettings();
+    }
+
+    function renderAdmCatalog() {
+      document.getElementById("admPane-catalog").innerHTML = `
+        <div class="card-box">
+          <h3 style="margin-bottom:12px;">Add / Edit Product</h3>
+          <input type="hidden" id="editProdId" value="" />
+          <div class="form-grid">
+            <div class="field"><label>Product Name *</label><input type="text" id="apName" placeholder="Veyra Studio Headphones" /></div>
+            <div class="field"><label>Category</label>
+              <select id="apCat"><option>Electronics</option><option>Fashion</option><option>Shoes</option><option>Accessories</option><option>Digital</option></select>
+            </div>
+            <div class="field"><label>Price (₹) *</label><input type="number" id="apPrice" placeholder="999" /></div>
+            <div class="field"><label>MRP (₹)</label><input type="number" id="apMrp" placeholder="1999" /></div>
+            <div class="field"><label>Stock Qty</label><input type="number" id="apStock" value="20" /></div>
+            <div class="field"><label>Collection Tag</label>
+              <select id="apTag"><option value="">None</option><option>Trending</option><option>Best Seller</option><option>New Arrival</option><option>Special Offer</option></select>
+            </div>
+            <div class="field"><label>White-BG Image URL (Optional)</label><input type="text" id="apImg" placeholder="https://..." /></div>
+            <div class="field"><label>Studio Icon Style</label>
+              <select id="apArt"><option value="earbuds">Audio / Earbuds</option><option value="watch">Smart Watch</option><option value="shoes">Sneakers / Shoes</option><option value="hoodie">Apparel / Hoodie</option><option value="powerbank">Power Bank</option><option value="backpack">Backpack</option><option value="digital">Digital Asset</option></select>
+            </div>
+          </div>
+          <div class="field"><label>Description</label><input type="text" id="apDesc" placeholder="Key product specs..." /></div>
+          <button class="btn btn-primary" onclick="saveProductAdmin()">Save Product</button>
+        </div>
+
+        <div class="card-box table-scroll">
+          <table>
+            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Tag</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${products.map(p => `
+                <tr>
+                  <td><strong>${p.name}</strong></td>
+                  <td>${p.category}</td>
+                  <td>₹${p.price}</td>
+                  <td><strong>${p.stock}</strong></td>
+                  <td>${p.tag || '-'}</td>
+                  <td>
+                    <button class="btn btn-outline btn-sm" onclick="loadEditProduct(${p.id})">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteProductAdmin(${p.id})">Delete</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function saveProductAdmin() {
+      const eid = document.getElementById("editProdId").value;
+      const name = document.getElementById("apName").value.trim();
+      const category = document.getElementById("apCat").value;
+      const price = parseFloat(document.getElementById("apPrice").value);
+      const mrp = parseFloat(document.getElementById("apMrp").value) || price;
+      const stock = parseInt(document.getElementById("apStock").value, 10) || 0;
+      const tag = document.getElementById("apTag").value;
+      const image = document.getElementById("apImg").value.trim();
+      const art = document.getElementById("apArt").value;
+      const description = document.getElementById("apDesc").value.trim() || "Studio-verified Veyra product.";
+      if (!name || !price) return toast("Name and price required");
+
+      if (eid) {
+        const idx = products.findIndex(p => p.id === parseInt(eid, 10));
+        if (idx > -1) products[idx] = { ...products[idx], name, category, price, mrp, stock, tag, image, art, description };
+        toast("Product updated");
+      } else {
+        products.unshift({ id: Date.now(), name, category, price, mrp, stock, rating: 4.8, reviewsCount: 1, tag, image, art, description });
+        toast("Product added");
+      }
+      setLS("veyra_products", products);
+      renderAdmin();
+    }
+
+    function loadEditProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editProdId").value = p.id;
+      document.getElementById("apName").value = p.name;
+      document.getElementById("apCat").value = p.category;
+      document.getElementById("apPrice").value = p.price;
+      document.getElementById("apMrp").value = p.mrp;
+      document.getElementById("apStock").value = p.stock;
+      document.getElementById("apTag").value = p.tag || "";
+      document.getElementById("apImg").value = p.image || "";
+      document.getElementById("apArt").value = p.art || "earbuds";
+      document.getElementById("apDesc").value = p.description || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteProductAdmin(id) {
+      products = products.filter(p => p.id !== id);
+      setLS("veyra_products", products);
+      toast("Deleted");
+      renderAdmin();
+    }
+
+    function renderAdmOrders() {
+      document.getElementById("admPane-orders").innerHTML = `
+        <div class="card-box table-scroll">
+          <table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead>
+            <tbody>
+              ${orders.map(o => `
+                <tr>
+                  <td><strong>${o.id}</strong><br/><small style="color:var(--text-muted);">${o.date}</small></td>
+                  <td>${o.customerName}<br/><small style="color:var(--text-muted);">${o.customerPhone}</small></td>
+                  <td><strong>₹${o.total}</strong><br/><small>${o.paymentMethod}</small></td>
+                  <td>${o.paymentStatus}</td>
+                  <td>
+                    <select onchange="setOrderSt('${o.id}', this.value)" style="padding:5px;border-radius:6px;border:1px solid var(--border);">
+                      ${["Order Placed", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Return Requested", "Refunded"].map(s => `<option ${o.orderStatus === s ? 'selected' : ''}>${s}</option>`).join("")}
+                    </select>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setOrderSt(id, st) {
+      const o = orders.find(x => x.id === id);
+      if (o) {
+        o.orderStatus = st;
+        setLS("veyra_orders", orders);
+        toast("Order status updated");
+      }
+    }
+
+    function renderAdmCustomers() {
+      document.getElementById("admPane-customers").innerHTML = `
+        <div class="card-box table-scroll">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th></tr></thead>
+            <tbody>
+              ${users.map(u => `<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td>${u.phone}</td><td>${orders.filter(o => o.userId === u.id || o.customerPhone === u.phone).length}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAdmCoupons() {
+      document.getElementById("admPane-coupons").innerHTML = `
+        <div class="card-box">
+          <div class="form-grid">
+            <div class="field"><label>Code</label><input type="text" id="ncCode" placeholder="SAVE15" style="text-transform:uppercase;" /></div>
+            <div class="field"><label>Type</label><select id="ncType"><option value="percent">Percentage (%)</option><option value="flat">Flat (₹)</option></select></div>
+            <div class="field"><label>Value</label><input type="number" id="ncVal" placeholder="15" /></div>
+            <div class="field"><label>Min Order (₹)</label><input type="number" id="ncMin" placeholder="499" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="createCouponAdm()">Create Coupon</button>
+        </div>
+        <div class="card-box table-scroll">
+          <table>
+            <thead><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Action</th></tr></thead>
+            <tbody>
+              ${coupons.map((c, idx) => `<tr><td><strong>${c.code}</strong></td><td>${c.type === 'percent' ? c.value + '%' : '₹' + c.value}</td><td>₹${c.minOrder}</td><td><button class="btn btn-danger btn-sm" onclick="coupons.splice(${idx},1);setLS('veyra_coupons',coupons);renderAdmin();">Delete</button></td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function createCouponAdm() {
+      const code = document.getElementById("ncCode").value.trim().toUpperCase();
+      const type = document.getElementById("ncType").value;
+      const value = parseFloat(document.getElementById("ncVal").value);
+      const minOrder = parseFloat(document.getElementById("ncMin").value) || 0;
+      if (!code || !value) return toast("Fill coupon details");
+      coupons.push({ code, type, value, minOrder, active: true });
+      setLS("veyra_coupons", coupons);
+      toast("Coupon created");
+      renderAdmin();
+    }
+
+    function renderAdmReports() {
+      const map = {};
+      orders.forEach(o => o.items.forEach(i => {
+        const p = products.find(x => x.id === i.id);
+        const c = p ? p.category : "Other";
+        map[c] = (map[c] || 0) + i.price * i.qty;
+      }));
+      const max = Math.max(1, ...Object.values(map));
+      document.getElementById("admPane-reports").innerHTML = `
+        <div class="card-box">
+          <h3 style="margin-bottom:14px;">Revenue by Category</h3>
+          ${Object.entries(map).map(([k, v]) => `
+            <div style="margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><strong>${k}</strong><span>₹${v.toLocaleString("en-IN")}</span></div>
+              <div style="height:10px;background:var(--bg-secondary);border-radius:999px;overflow:hidden;">
+                <div style="height:100%;width:${Math.round((v / max) * 100)}%;background:var(--accent);"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderAdmSettings() {
+      document.getElementById("admPane-settings").innerHTML = `
+        <div class="card-box">
+          <div class="form-grid">
+            <div class="field"><label>Owner WhatsApp (with 91)</label><input type="text" id="stWa" value="${cfg.whatsapp}" /></div>
+            <div class="field"><label>Merchant UPI ID</label><input type="text" id="stUpi" value="${cfg.upiId}" /></div>
+            <div class="field"><label>GST %</label><input type="number" id="stGst" value="${cfg.gstPercent}" /></div>
+            <div class="field"><label>Free Delivery Threshold (₹)</label><input type="number" id="stFree" value="${cfg.freeDeliveryAbove}" /></div>
+            <div class="field"><label>Delivery Charge (₹)</label><input type="number" id="stFee" value="${cfg.deliveryCharge}" /></div>
+            <div class="field"><label>Admin PIN</label><input type="text" id="stPin" value="${cfg.adminPin}" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="saveCfgAdm()">Save Settings</button>
+        </div>
+      `;
+    }
+
+    function saveCfgAdm() {
+      cfg.whatsapp = document.getElementById("stWa").value.trim() || cfg.whatsapp;
+      cfg.upiId = document.getElementById("stUpi").value.trim() || cfg.upiId;
+      cfg.gstPercent = parseFloat(document.getElementById("stGst").value) || 0;
+      cfg.freeDeliveryAbove = parseFloat(document.getElementById("stFree").value) || 0;
+      cfg.deliveryCharge = parseFloat(document.getElementById("stFee").value) || 0;
+      cfg.adminPin = document.getElementById("stPin").value.trim() || "1234";
+      setLS("veyra_cfg", cfg);
+      updateNavCounts();
+      toast("Settings saved");
+    }
+
+    function downloadSalesCSV() {
+      const rows = [["OrderID", "Date", "Customer", "Phone", "Payment", "Status", "Total"].join(","),
+        ...orders.map(o => [o.id, o.date, `"${o.customerName}"`, o.customerPhone, `"${o.paymentMethod}"`, o.orderStatus, o.total].join(","))];
+      const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "VEYRA_Sales_Report.csv";
+      a.click();
+    }
+
+    /* =====================================================================
+       12. COUNTDOWN & INIT
+       ===================================================================== */
+    let flashSec = 4 * 3600 + 59 * 60 + 42;
+    setInterval(() => {
+      if (flashSec > 0) flashSec--;
+      const h = String(Math.floor(flashSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((flashSec % 3600) / 60)).padStart(2, "0");
+      const s = String(flashSec % 60).padStart(2, "0");
+      const el = document.getElementById("flashClock");
+      if (el) el.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    updateNavCounts();
+    renderHome();
+  </script>
+</body>
+</html>
